@@ -5,6 +5,7 @@ DATA = os.path.join(HERE, '..', '..', 'data')
 Y = lambda n: yaml.safe_load(open(os.path.join(DATA, n + '.yml')))
 SITE = Y('site')
 SCENARIOS = Y('examples')
+AGREEMENT = Y('agreement_details')   # illustrative Schedule details per example id (optional)
 for _s in SCENARIOS:                       # steps as (step, answer, note) tuples, as the renderer expects
     for _t in _s['tools']: _t['steps'] = [(x['step'], x['answer'], x['note']) for x in _t['steps']]
 from tiers import tiers_html, TIER_CSS
@@ -105,6 +106,28 @@ def strip_html(s):
         parts.append(f'<div class="lane"><div class="lanehead">{E(t["tool"])}</div><div class="chips">{chips}<span class="chip res">{E(t["result"])}</span></div></div>')
     return '<div class="strip">'+''.join(parts)+'</div>'
 
+AD_LABEL = {'pi': 'Principal investigator', 'dp_role': 'Data-protection role', 'dac': 'Data access committee', 'ai': 'AI',
+            'dpia': 'Impact assessment', 'scc': 'Standard contractual clauses', 'doi': 'DOI', 'url': 'URL',
+            'ethics_importer': 'Ethics (recipient)', 'acts_for': 'Acts for', 'joint_controllers': 'Joint controllers',
+            'processing_operations': 'Processing operations', 'decision_record': 'Decision record',
+            'international_access': 'International access', 'remote_access': 'Remote access', 'raw_neurodata': 'Raw neurodata'}
+ad_label = lambda k: AD_LABEL.get(str(k), str(k).replace('_', ' ').capitalize())
+
+def detail_html(v):
+    """An agreement-details value: text, a list, or a nested block (shown as a small definition list)."""
+    if isinstance(v, dict):
+        return '<dl class="ad">' + ''.join(f'<dt>{E(ad_label(k))}</dt><dd>{detail_html(x)}</dd>' for k, x in v.items()) + '</dl>'
+    if isinstance(v, list):
+        return '<ul>' + ''.join(f'<li>{detail_html(x)}</li>' for x in v) + '</ul>' if any(isinstance(x, dict) for x in v) else E(', '.join(map(str, v)))
+    return E(v)
+
+def agreement_html(s):
+    a = AGREEMENT.get(s['id'])
+    if not a: return ''
+    groups = ''.join(f'<h5>{E(ad_label(k))}</h5>{detail_html(v)}' for k, v in a.items() if k != 'note')
+    return (f'<details class="agree"><summary>Agreement details (illustrative)</summary><p class="m">Every person, reference, date and '
+            f'contact here is invented, to show how the MDTAA Schedules are completed. {E(a.get("note", ""))}</p>{groups}</details>')
+
 def scen_html(s):
     steps=''
     for t in s['tools']:
@@ -122,6 +145,7 @@ def scen_html(s):
 <h4>Path through the tools</h4>
 {steps}
 <div class="two"><div><h4>Legal points that decide the case</h4><ul>{legal}</ul></div><div><h4>Questions to put to counsel</h4><ul>{counsel}</ul></div></div>
+{agreement_html(s)}
 </section>'''
 
 ex_tabs=''.join(f'<button class="excard{" neg" if s["verdict_new"].lower().startswith("do not") else ""}" data-sub="examples" data-id="{s["id"]}" title="{E(s["verdict_new"])}"><span class="exname">{E(s["short"])}</span><span class="exmeta">{E(s["region"])}</span></button>' for s in SCENARIOS)
@@ -193,6 +217,7 @@ td.k{{font-family:var(--mono);white-space:nowrap}} td.m{{color:var(--muted)}}
 .lane{{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start}} .lanehead{{font-weight:600;font-size:.9rem;padding-top:6px}}
 .chips{{display:flex;flex-wrap:wrap;gap:6px}} .chip{{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.82rem}} .chip b{{font-family:var(--mono);color:var(--accent);font-weight:500;margin-right:4px}} .chip.res{{background:var(--tier);border-color:var(--accent);font-weight:600}}
 .callout{{border-left:3px solid var(--old);background:var(--panel);padding:10px 14px;margin:14px 0;font-size:.95rem}}
+.agree{{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 20px}} .agree summary{{cursor:pointer;font-weight:600}} .agree h5{{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}} .ad{{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:.88rem}} .ad dt{{color:var(--muted)}} .ad dd{{margin:0}} .ad .ad{{font-size:inherit}} .agree ul{{margin:2px 0;padding-left:1.1em}} @media (max-width:560px){{.ad{{grid-template-columns:1fr}} .ad dd{{margin-bottom:6px}}}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 20px 14px;margin-top:18px}} .two h4{{margin-top:.9rem}}
 .toolcard{{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}} .toolcard .tchead{{display:flex;gap:12px;align-items:baseline;padding:9px 14px;background:var(--tier);border-bottom:1px solid var(--line)}} .toolcard .tchead .stepno{{min-width:0}} .toolcard .tchead .stepq{{font-weight:600}} .toolcard table{{font-size:.88rem}} .toolcard td,.toolcard th{{padding:7px 14px}} .toolcard thead th{{border-top:0}}
 figure{{margin:0 0 18px;padding:0}} .iwf-legend button.sub{{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}} figcaption{{color:var(--muted);font-size:.9rem;margin-top:8px}}

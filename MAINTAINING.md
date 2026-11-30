@@ -30,6 +30,7 @@ leading slash (`[About](/about/)`, `href: /products/#ezgov`) so they work from a
 | Header, footer | `templates/base.html` |
 | Colours, fonts | `assets/site.css` |
 | Worked examples | `data/examples.yml` |
+| Agreement details for the worked examples (illustrative) | `data/agreement_details.yml` |
 | Tool steps (the four tools) | `data/tools.yml` |
 | Tier framework | `data/tiers.yml` |
 | Site-wide settings: contact, GitHub, version, legal-content date | `data/site.yml` |

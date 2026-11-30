@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Agreement details for the worked examples
+
+- Examples 1, 2 and 5 now carry illustrative agreement details (`data/agreement_details.yml`): project, parties and contacts, dates, approvals, data-protection roles, transfer, repository, access, AI conditions, safeguards with owners, oversight, retention, reassessment and signatories, grouped by the MDTAA Schedules A–D they complete. Every person, reference, date and contact is invented (example.org, EX- references); institutions the examples name keep their names, with nobody invented as working there. Shown under each example as a collapsed “Agreement details (illustrative)” panel. Statements of law follow each example's own analysis; open points are marked [verify] for the regional co-authors (Germany, Nigeria, United States).
+
 ## 2026-10-29 — v1.1
 
 - Visual segmentation inside the tables: answers shown as coloured pills (Yes, No, conditional No, Unknown/Unsure, checkpoint completed, multi-option), tiers as badges in the tier palette, “Continue to Step n” / “Outcome n” / “Final Decision” references as chips, Tool 2 steps tagged controlled access or public release, each tool carrying its own colour (overview cards, tool tabs, step panels, example tool cards), and the determination of each example shown as a badge.
