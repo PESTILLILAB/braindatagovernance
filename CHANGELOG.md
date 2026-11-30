@@ -2,6 +2,11 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Examples 2 and 5 answer every agreement question
+
+- Example 2 (Nigeria → Germany, federated training): the NDPA transfer basis and NHREC clearance are now documented before training starts (Tool 2 Step 7 “Yes”, previously “Pending”). Under the current MDTAA text (17 November) pending approvals do not qualify for Outcome 2, so the card's Outcome 2 now rests on the outstanding cloud safeguards only. The legal route stays marked [verify] (Nigeria).
+- Examples 2 and 5: the Tool 4 cards list every step asked, with No answers and short reasons, where they listed only the Yes steps. Example 5's result now names the nine modules its answers select. New answers that depend on judgment are marked [verify] (Germany, United States).
+
 ## 2026-11-30 — Agreement details for the worked examples
 
 - Examples 1, 2 and 5 now carry illustrative agreement details (`data/agreement_details.yml`): project, parties and contacts, dates, approvals, data-protection roles, transfer, repository, access, AI conditions, safeguards with owners, oversight, retention, reassessment and signatories, grouped by the MDTAA Schedules A–D they complete. Every person, reference, date and contact is invented (example.org, EX- references); institutions the examples name keep their names, with nobody invented as working there. Shown under each example as a collapsed “Agreement details (illustrative)” panel. Statements of law follow each example's own analysis; open points are marked [verify] for the regional co-authors (Germany, Nigeria, United States).
