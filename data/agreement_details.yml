@@ -1,0 +1,470 @@
+# Agreement details for the worked examples (data/examples.yml), keyed by example id.
+#
+# The worked examples stop at the determination. An MDTAA also needs the details the parties fill in:
+# project, parties and contacts, dates, approvals, data-protection roles, the repository, access rules,
+# AI conditions, oversight, retention and signatories (Schedules A–D). These blocks supply them so that
+# the Schedules can be completed end to end from an example, for teaching and for testing tools
+# such as ezGov.
+#
+# ILLUSTRATIVE ONLY. Every person, reference number, date, telephone number and email address below is
+# invented (emails use example.org, references start with EX-). An institution the example itself names
+# keeps its name, but nobody below works there and no reference below was issued by it. Statements of
+# law follow the example's own analysis; anything not yet confirmed by a regional co-author is marked [verify].
+#
+# Groups (and the Schedules they feed): project (A Part A), parties (A Part B; B F.3), dataset (A Part C;
+# B Parts A–B), approvals (A Part D; C Part B), transfer (A Part E; C Part C), repository (A Part F;
+# B Part G; D Part A), dac (A Part D.3; D Part B), access (D Parts C–D), ai (A Part G; B H.1; D Part E),
+# safeguards (C Part F), oversight (D Part F), retention (D Part G), reassessment (D Part H),
+# decision_record (C Parts A and G), signatories (certification blocks).
+
+s1:
+  note: Tool 4 Step 1A finds no MDTAA with the public; OpenNeuro’s terms and CC0 govern the release. These
+    details complete the assessment record (Schedules A–C) and the repository record (Schedule D); there
+    is no importer signatory.
+  project:
+    title: Attention and working memory in healthy adults (open BIDS release)
+    acronym: AWM-OPEN
+    reference: EX-2026-S1-001
+    funder: Example Research Foundation
+    grant: EX-GRANT-1101
+    description: Task fMRI and structural MRI study of attention and working memory in 120 healthy adults,
+      released openly for reuse.
+    objectives: Map attention and working-memory networks; provide an open dataset for replication and methods work.
+    outputs: [Publications, Datasets, Repository Deposit]
+    start: '2024-01-15'
+    end: '2027-06-30'
+    first_transfer: '2027-02-01'
+    final_transfer: '2027-02-01'
+    retention: Indefinite open archive on OpenNeuro; the lab keeps its subject-code key for 10 years after the
+      project ends.
+  parties:
+    exporter:
+      institution: German public university (as in the example), Department of Psychology
+      pi: Prof. A. Example (fictional)
+      contact: {name: Dr C. Example (fictional), title: Research data manager, email: data-office@example.org,
+        phone: '+49 000 0000000 (fictional)', address: 'Example Strasse 1, 00000 Example City, Germany (fictional)'}
+      jurisdiction: Germany (EU)
+      dp_role: Controller
+      frameworks: [GDPR, §27 BDSG]
+    importer:
+      institution: OpenNeuro, operated by Stanford University (United States)
+      contact: OpenNeuro’s published support contact (openneuro.org)
+      jurisdiction: United States
+      dp_role: Not a party to an MDTAA; the dataset is deposited under OpenNeuro’s terms of use [verify]
+      frameworks: [OpenNeuro terms of use, CC0 1.0]
+    processing_operations:
+      - id: EX-S1-OP1
+        what: Preparing and depositing the defaced dataset
+        entities: [{entity: Exporter, role: Controller, decides: 'Purpose (open release) and means (defacing,
+          BIDS conversion, deposit)'}]
+        reasons: The lab alone decides to release and how the data are prepared.
+        status: Confirmed
+        reviewed_by: University data-protection office (fictional reviewer D. Example), 2027-01-10
+  dataset:
+    name: AWM-OPEN BIDS dataset
+    version: 1.0.0
+    identifier: EX-DS-S1
+    doi: 10.0000/example.s1 (placeholder; OpenNeuro assigns the DOI on publication)
+    accession: Assigned by OpenNeuro on publication
+    types: [Structural MRI, Functional MRI]
+    additional_elements: [Demographic (age band, sex), Behavioural (task logs)]
+    participants: 120
+    records: 120 sessions
+    volume: About 180 GB
+    formats: [BIDS, NIfTI, TSV, JSON]
+    collection_period: 2024-03 to 2026-06
+    countries: [Germany]
+    linkage_status: De-identified (deposited copy); coded (the lab’s copy, which keeps the key)
+    linkage_key: Subject-code key held by the lab only; never deposited
+    custodian: Lab PI, Germany
+    linkage_evidence: Defacing (tool and version recorded), DICOM headers stripped, dates shifted; no code or key
+      reaches OpenNeuro.
+  approvals:
+    legal_basis: [Consent, Scientific research (GDPR Art. 9(2)(j), §27 BDSG)]
+    consent: Open Brain Consent (GDPR edition) mentioning open, worldwide release
+    ethics: {committee: University ethics committee, number: EX-ETH-2023-117, date: '2023-11-02', expiry: '2027-12-31'}
+    dac: Not applicable (open release)
+    institutional: University data-protection office sign-off, EX-DPO-2027-004, 2027-01-12
+    dpia: {trigger: None identified for the deposit (see the example’s Tool 1 Check), status: 'Not required [verify]'}
+  transfer:
+    origin: {country: Germany, region: Europe}
+    destination: {country: United States, region: North America (public repository; worldwide download)}
+    pathway: Deposit on OpenNeuro, then public download under CC0
+    mechanism: Not an MDTAA transfer; public release under the repository’s terms [verify]
+    scc: SCCs not used (public release to unidentified downstream users) [verify]
+  repository:
+    name: OpenNeuro
+    operator: Stanford University
+    jurisdiction: United States
+    url: https://openneuro.org
+    type: Open
+    governance: OpenNeuro terms of use (version current at deposit); CC0 1.0; prohibition on re-identification
+    status: Approved with conditions (takedown and response procedure documented)
+  access:
+    granted_to: [Public]
+    export: {raw_neurodata: Permitted (defaced), derivatives: Permitted, models: Permitted}
+    release_review: Lab PI before deposit; criteria re-identification and reconstruction
+  safeguards:
+    - {safeguard: Documented de-identification, party: Lab PI, deadline: '2027-01-31', verification: Defacing QC
+        report EX-QC-S1, approving_body: University data-protection office, status: Implemented}
+    - {safeguard: Takedown and response procedure, party: Research data manager, deadline: '2027-01-31',
+        verification: Procedure EX-PROC-S1 published on the lab website, approving_body: Lab PI, status: Implemented}
+  oversight:
+    incident: {contact: data-office@example.org, assessor: Research data manager, notify: [Repository Operator,
+      Data Exporter, Supervisory authority where GDPR requires], deadline: '72 hours for a personal-data breach [verify]'}
+  retention:
+    source: Open archive, indefinite; lab key 10 years after project end
+    deletion_feasible: Partially (OpenNeuro can withdraw a dataset; downloaded copies cannot be recalled)
+  reassessment:
+    triggers: [Dataset Linkage Occurs, New Re-identification Technique, Change in Consent Basis]
+    monitor: Research data manager
+  decision_record:
+    reference: EX-TADT-S1
+    version: '1'
+    initiated: '2026-12-01'
+    completed: '2027-01-15'
+    decision_maker: Lab PI with the university data-protection office
+    rationale: Tier 2 confirmed; public release proceeds with documented de-identification, re-identification
+      prohibition and takedown procedure (Tool 2 Outcome 1).
+  signatories:
+    exporter: {name: Prof. A. Example (fictional), title: Principal Investigator, date: '2027-01-20'}
+
+s2:
+  note: MDTAA between the hospital, the consortium and the aggregator (Tool 4); the public release of the
+    weights sits outside it and is governed by the model licence.
+  project:
+    title: Federated seizure detection from clinical EEG
+    acronym: FED-SEIZE
+    reference: EX-2026-S2-001
+    funder: Example International Health Research Fund
+    grant: EX-GRANT-2207
+    description: Federated training of a seizure-detection model on scalp EEG held at a Lagos teaching hospital,
+      with model updates aggregated in Germany and the final weights released publicly.
+    objectives: Train and validate a seizure-detection model without moving raw EEG; release validated weights.
+    outputs: [Publications, AI Models, Software Tools]
+    start: '2027-03-01'
+    end: '2029-02-28'
+    first_transfer: '2027-06-01 (first model-update round)'
+    final_transfer: '2028-12-15 (last round; weights release after Tool 3 Step 7 testing)'
+    retention: Raw EEG stays at the hospital under its own policy; gradients deleted after each round;
+      development checkpoints 5 years; released weights indefinitely.
+  parties:
+    exporter:
+      institution: Nigerian federal teaching hospital, Lagos (as in the example), Department of Neurology
+      pi: Dr E. Example (fictional)
+      contact: {name: F. Example (fictional), title: Data Protection Officer, email: dpo-hospital@example.org,
+        phone: '+234 000 000 0000 (fictional)', address: 'Example Road, Lagos, Nigeria (fictional)'}
+      jurisdiction: Nigeria
+      dp_role: Controller (raw EEG); joint controller for the federated training operation [verify]
+      frameworks: [NDPA 2023, GAID 2025, NHREC rules]
+    importer:
+      institution: German university consortium; lead partner an Example University, Institute of Medical AI
+      pi: Prof. G. Example (fictional)
+      contact: {name: Dr H. Example (fictional), title: Consortium coordinator, email: fed-seize@example.org,
+        phone: '+49 000 0000000 (fictional)', address: 'Example Platz 2, 00000 Example City, Germany (fictional)'}
+      jurisdiction: Germany (EU)
+      dp_role: Joint controller for federated training; controller for the released weights [verify]
+      frameworks: [GDPR, §27 BDSG]
+    others:
+      - {institution: Example Cloud GmbH (fictional aggregation provider), function: Runs the aggregation server,
+         dp_role: Processor for the consortium (operation EX-S2-OP2), jurisdiction: Germany (EU data centre),
+         contact: Account manager (fictional), email: cloud@example.org}
+    joint_controllers:
+      parties: Hospital and consortium, for operation EX-S2-OP1 (federated training)
+      allocation: The hospital answers participants’ requests and transparency under the NDPA; the consortium
+        handles GDPR transparency for model updates it receives; each notifies the other within 48 hours of a request.
+      contact_point: dpo-hospital@example.org
+      arrangement: EX-JCA-S2 version 1.0, 2027-04-15
+      made_available: Summary posted on the hospital’s research-participation web page and in the model card
+    processing_operations:
+      - id: EX-S2-OP1
+        what: Federated training (local training at the hospital, model updates to the aggregator)
+        entities: [{entity: Hospital, role: Joint controller}, {entity: Consortium, role: Joint controller}]
+        reasons: Both decide the training purpose and the essential means (protocol, model, rounds).
+        status: Further information required (confirm with both DPOs) [verify]
+        reviewed_by: Consortium DPO (fictional I. Example), 2027-04-10
+      - id: EX-S2-OP2
+        what: Aggregating model updates on the cloud server
+        entities: [{entity: Example Cloud GmbH, role: Processor, acts_for: Consortium, instructions: Data
+          processing agreement EX-DPA-S2}]
+        reasons: The provider runs the server on the consortium’s documented instructions only.
+        status: Confirmed
+        reviewed_by: Consortium DPO (fictional I. Example), 2027-04-10
+  dataset:
+    name: Lagos clinical EEG, epilepsy cohort
+    version: '2027.1'
+    identifier: EX-DS-S2
+    doi: None (not published)
+    accession: Not applicable
+    types: [EEG]
+    additional_elements: [Demographic (age, sex), Clinical (seizure annotations, medication)]
+    participants: 400 (including adolescents)
+    records: About 1,600 recordings
+    volume: About 900 GB
+    formats: [EDF, CSV annotations]
+    collection_period: 2019-01 to 2026-12
+    countries: [Nigeria]
+    linkage_status: Coded/pseudonymised at the hospital; device identifiers and timestamps stripped before training
+    linkage_key: Hospital patient-record numbers, held by the hospital’s records office
+    custodian: Hospital records office, Nigeria
+    linkage_evidence: Header-stripping script EX-SCRIPT-S2 v1.2 and its test log; no key leaves the hospital.
+  approvals:
+    legal_basis: [Consent (with parental consent and assent for adolescents), Scientific research]
+    consent: Hospital research consent and assent forms version 3 (2026), covering secondary research and
+      federated model training [verify that they cover public release of weights]
+    ethics: {committee: NHREC-registered hospital research ethics committee, number: EX-HREC-2027-031,
+      date: '2027-02-10', expiry: '2029-02-09'}
+    ethics_importer: {committee: University ethics committee (Germany), number: EX-ETH-DE-2027-12, date: '2027-02-20'}
+    dac: {name: Hospital Data Access Committee, number: EX-DAC-S2-01, date: '2027-03-15', expiry: '2029-02-28'}
+    institutional: Hospital management board approval EX-MB-2027-07
+    regulatory: NDPC registration and filings, if the hospital meets the current criteria for a data controller
+      of major importance [verify]
+    dpia: {trigger: Large-scale health data of minors; new technology (federated learning), type: DPIA (GDPR)
+      and NDPA impact assessment, reference: EX-DPIA-S2, date: '2027-04-01', status: Completed}
+  transfer:
+    origin: {country: Nigeria, region: West Africa}
+    destination: {country: Germany, region: Europe (EU)}
+    pathway: Raw EEG never leaves the hospital; model updates go to the aggregator in Germany each round;
+      the aggregated model returns to the hospital.
+    mechanism: NDPA s. 41(2) basis recorded (adequacy, appropriate safeguards or a s. 43 condition) for the model
+      updates; GAID 2025 filings [verify]
+    scc: Module 1 for returning the aggregated model to the hospital, if the parameters are personal data [verify]
+    hosting: Hospital servers (Lagos); aggregation server in an EU data centre (Germany)
+    storage: Lagos (raw EEG); Germany (checkpoints, logs); backups in the same locations
+    remote_access: None to raw EEG; consortium engineers reach the aggregator only
+    purpose: Training and validating a seizure-detection model; no other use of the updates
+    international_access: Consortium staff in Germany only; no access from other countries
+  repository:
+    name: Hospital federated-learning node and Example Cloud aggregation server
+    operator: The hospital (node); Example Cloud GmbH for the consortium (aggregator)
+    jurisdiction: Nigeria (node); Germany (aggregator)
+    url: Not public
+    type: Federated
+    governance: Hospital research-data policy version 2 (2026); aggregator security annex EX-SEC-S2
+    contact: dpo-hospital@example.org
+    status: Approved with conditions (cloud safeguards verified before round 1)
+  dac:
+    name: Hospital Data Access Committee
+    institution: The hospital
+    jurisdiction: Nigeria
+    reference: EX-DAC-S2-01
+    contact: dac@example.org
+    mandate: Approves research use of hospital EEG, including federated training and release of trained models
+    functions: [Approve, Refuse, Impose Conditions, Review Outputs, Suspend, Revoke]
+    conditions: Training only through the federated protocol; release of weights only after documented leakage
+      testing; annual report to the DAC.
+  access:
+    granted_to: [Named Researchers, Approved Institutions]
+    training: [Research Ethics, Data Protection, Information Security]
+    accreditation_to: DAC
+    export:
+      raw_neurodata: Not permitted
+      participant_level: Not permitted
+      gradients: Not permitted outside the aggregator
+      model_weights: Permitted after Tool 3 Step 7 testing and DAC approval
+      aggregate_results: Permitted
+    release_review: {by: DAC with the consortium’s security officer, reviewer: Dr J. Example (fictional),
+      criteria: [Re-identification, Reconstruction, Inferential, Membership inference]}
+  ai:
+    activities: [Model Training, Federated Learning, Classification]
+    description: Seizure-detection classifier trained by federated averaging; weights released under a model licence.
+    model: {name: FED-SEIZE detector, type: Convolutional neural network, version: '1.0', owner: The consortium}
+    source_dataset: EX-DS-S2 version 2027.1
+    method: Federated averaging over about 200 rounds; secure aggregation; no raw data leave the hospital
+    software: Open-source federated-learning framework (named in the protocol EX-PROT-S2)
+    hosting: Hospital node and EU aggregator only; released weights on a public model hub
+    prohibited: Retraining or use for employment or insurance screening; re-identification
+    access_controls: Aggregator access by named engineers with two-factor authentication; no query API before release
+    testing: {method: Membership-inference and model-inversion tests (EDPB Opinion 28/2024 test), party: Consortium
+      security officer, due: '2028-11-30', findings: To be recorded before release}
+  safeguards:
+    - {safeguard: Strip device identifiers and timestamps before training, party: Hospital data team,
+        deadline: '2027-05-15', verification: Header audit EX-AUD-S2, approving_body: DAC, status: Pending}
+    - {safeguard: 'Cloud safeguards verified (encryption, access logs, EU location)', party: Consortium,
+        deadline: '2027-05-31', verification: Provider audit report, approving_body: DAC, status: Pending}
+    - {safeguard: Leakage testing before release of weights, party: Consortium security officer,
+        deadline: '2028-11-30', verification: Test report EX-LEAK-S2, approving_body: DAC, status: Not started}
+  oversight:
+    audit_by: [DAC, Data Exporter]
+    audit_frequency: Annual
+    monitoring: [Access activity on the aggregator, Model-version changes, Retraining]
+    corrective_action: The DAC may suspend training rounds until a finding is fixed and re-verified.
+    incident: {contact: dpo-hospital@example.org and fed-seize@example.org, assessor: Both DPOs jointly,
+      notify: [DAC, Data Exporter, Data Importer, NDPC and the German supervisory authority where the law requires],
+      deadline: '72 hours [verify for the NDPA]'}
+  retention:
+    source: Hospital policy (raw EEG never transferred)
+    derivatives: Gradients deleted after each round
+    models: Development checkpoints 5 years after project end; released weights indefinitely
+    basis: Consortium grant terms and hospital research-data policy
+    review: '2029-02-28'
+    deletion_feasible: Partially (checkpoints yes; released weights cannot be recalled)
+    unlearning_feasible: Specialist assessment required
+    deletion: {party: Consortium coordinator, deadline: '2034-02-28', evidence: Deletion certificate}
+  reassessment:
+    triggers: [Change in AI Use, New Recipient, Model Release, Change in Consent Basis, Security Incident]
+    monitor: Consortium coordinator; the hospital DPO updates Schedule C
+  decision_record:
+    reference: EX-TADT-S2
+    version: '1'
+    initiated: '2027-03-01'
+    completed: '2027-04-20'
+    decision_maker: Hospital DAC with the consortium steering committee
+    rationale: Training proceeds after the NDPA transfer basis and NHREC clearance are documented and the cloud
+      safeguards are verified (Tool 2 Outcome 2); release follows in a second pass (Tool 2 Outcome 1).
+  signatories:
+    exporter: {name: Prof. K. Example (fictional), title: Chief Medical Director, date: '2027-04-25'}
+    importer: {name: Prof. G. Example (fictional), title: Consortium lead, date: '2027-04-25'}
+    others: [{name: L. Example (fictional), title: Managing Director, institution: Example Cloud GmbH (fictional)}]
+    dac: {name: Dr M. Example (fictional), title: DAC chair, date: '2027-04-25'}
+
+s5:
+  note: MDTAA with the cross-border, AI and research-use modules (Tool 4).
+  project:
+    title: Methods for seizure-onset localisation in intracranial EEG
+    acronym: iEEG-LOC
+    reference: EX-2026-S5-001
+    funder: Example Neurotechnology Foundation
+    grant: EX-GRANT-5503
+    description: Methods collaboration on seizure-onset localisation using intracranial EEG from 60
+      epilepsy-surgery patients.
+    objectives: Develop and validate localisation methods; internal model development only.
+    outputs: [Publications, Software Tools]
+    start: '2027-01-15'
+    end: '2028-12-31'
+    first_transfer: '2027-03-01'
+    final_transfer: '2027-03-01 (single transfer)'
+    retention: Charité keeps the copy until project end plus 2 years, then deletes it.
+  parties:
+    exporter:
+      institution: Texas academic hospital (as in the example), Comprehensive Epilepsy Center
+      pi: Dr N. Example (fictional)
+      contact: {name: O. Example (fictional), title: Research privacy officer, email: privacy-tx@example.org,
+        phone: '+1 555 0100 (fictional)', address: '100 Example Avenue, Example City, Texas, USA (fictional)'}
+      jurisdiction: United States (Texas)
+      dp_role: HIPAA covered entity; holds the re-identification key
+      frameworks: [HIPAA, Common Rule]
+    importer:
+      institution: Charité – Universitätsmedizin Berlin (as in the example), Department of Neurology
+      pi: Dr P. Example (fictional; nobody named here works at Charité)
+      contact: {name: Q. Example (fictional), title: Project data steward, email: ieeg-loc@example.org,
+        phone: '+49 000 0000000 (fictional)', address: Department address as published by Charité}
+      jurisdiction: Germany (EU)
+      dp_role: Controller under GDPR for its processing [verify]
+      frameworks: [GDPR, Berlin data-protection law for hospitals]
+    processing_operations:
+      - id: EX-S5-OP1
+        what: Preparing and sending the Safe-Harbor de-identified copy
+        entities: [{entity: Exporter, role: Covered entity (not a GDPR role)}]
+        reasons: The hospital decides what leaves and how it is de-identified.
+        status: Confirmed
+        reviewed_by: Research privacy officer (fictional O. Example), 2027-02-10
+      - id: EX-S5-OP2
+        what: Analysis and internal model development at Charité
+        entities: [{entity: Importer, role: Controller}]
+        reasons: Charité decides its analysis methods and means within the agreed purpose.
+        status: Institutional DP or legal review required [verify]
+        reviewed_by: Importer data-protection office (fictional R. Example), 2027-02-12
+  dataset:
+    name: iEEG-LOC de-identified set
+    version: '1.0'
+    identifier: EX-DS-S5
+    doi: None
+    accession: Not applicable
+    types: [Intracranial EEG]
+    additional_elements: [Demographic (age band, sex), Clinical (seizure-onset annotations, surgical outcome),
+      Imaging-derived (electrode coordinates)]
+    participants: 60
+    records: About 300 recordings
+    volume: About 2 TB
+    formats: [BIDS-iEEG, EDF]
+    collection_period: 2016-01 to 2025-12
+    countries: [United States]
+    linkage_status: De-identified for Charité; coded overall (the hospital keeps the key)
+    linkage_key: Re-identification key held by the hospital’s honest broker; never shared
+    custodian: Hospital honest broker, Texas
+    linkage_evidence: Safe Harbor checklist (all 18 identifiers removed), date-shift log, honest-broker policy
+  approvals:
+    legal_basis: [Scientific research (GDPR Art. 9(2)(j)) for Charité; HIPAA de-identification for the hospital]
+    consent: Not required for the de-identified set under HIPAA [verify]; surgical research consent on file
+    ethics: {committee: Hospital IRB, number: EX-IRB-2026-0456, date: '2026-12-05', expiry: '2027-12-04'}
+    ethics_importer: {committee: Charité ethics committee (as named in the example’s analysis), number:
+      EX-EA-2027-001 (fictional), date: '2027-01-20'}
+    dac: Not applicable
+    institutional: Hospital research office release approval EX-RO-2027-02
+    dpia: {trigger: Health data of a vulnerable group (see the example’s counsel question), type: DPIA (GDPR),
+      reference: EX-DPIA-S5, date: '2027-02-15', status: 'Pending [verify whether required]'}
+  transfer:
+    origin: {country: United States, region: North America}
+    destination: {country: Germany, region: Europe (EU)}
+    pathway: One encrypted download of the de-identified copy to Charité’s research storage
+    mechanism: HIPAA Safe Harbor de-identification; no DUA needed for a de-identified set; 28 CFR Part 202
+      not applicable (Germany is not a country of concern)
+    scc: SCCs not used; the transfer is into the EU [verify]
+    hosting: Charité research storage, Berlin
+    storage: Berlin (primary and backup)
+    remote_access: None
+    purpose: Seizure-onset localisation methods; internal model development
+    international_access: Project team in Berlin only
+  repository:
+    name: Charité research storage (project space)
+    operator: Charité IT
+    jurisdiction: Germany
+    url: Not public
+    type: Institutional
+    governance: Charité research-IT policy (version current at transfer)
+    contact: ieeg-loc@example.org
+    status: Approved
+  access:
+    granted_to: [Named Researchers]
+    training: [Research Ethics, Data Protection, Information Security]
+    accreditation_to: Data Exporter
+    export:
+      raw_neurodata: Not permitted
+      participant_level: Not permitted
+      models: Not permitted before Tool 3 Step 7 leakage testing
+      aggregate_results: Permitted
+    release_review: {by: Project data steward, reviewer: Q. Example (fictional), criteria: [Re-identification,
+      Reconstruction]}
+  ai:
+    activities: [Model Training, Classification]
+    description: Internal models for seizure-onset localisation; no release before leakage testing.
+    model: {name: iEEG-LOC localiser, type: Gradient-boosted classifier, version: '0.x (development)', owner: Charité}
+    source_dataset: EX-DS-S5 version 1.0
+    method: Supervised training on annotated onset zones
+    hosting: Charité research storage only
+    prohibited: Clinical deployment; re-identification; sharing models outside the project
+    access_controls: Named project members with institutional accounts
+    testing: {method: Membership-inference test before any release, party: Project data steward, due: Before release,
+      findings: Not started}
+  safeguards:
+    - {safeguard: Leakage testing before any model release, party: Project data steward, deadline: Before release,
+        verification: Test report, approving_body: Exporter’s research office, status: Not started}
+  oversight:
+    audit_by: [Data Exporter]
+    audit_frequency: Triggered
+    monitoring: [Access activity, Model-version changes]
+    corrective_action: Access suspended until the finding is fixed and the exporter confirms.
+    incident: {contact: ieeg-loc@example.org, assessor: Charité data-protection office, notify: [Data Exporter,
+      Berlin supervisory authority where GDPR requires], deadline: '72 hours [verify]'}
+  retention:
+    source: Project end plus 2 years (2030-12-31)
+    models: Deleted with the source unless a release is approved
+    basis: Agreement term and Charité research-data policy
+    review: '2028-12-31'
+    deletion_feasible: 'Yes'
+    deletion: {party: Project data steward, deadline: '2030-12-31', evidence: Deletion certificate to the exporter}
+  reassessment:
+    triggers: [Dataset Linkage Occurs, Model Release, New Recipient]
+    monitor: Project data steward
+  decision_record:
+    reference: EX-TADT-S5
+    version: '1'
+    initiated: '2027-01-15'
+    completed: '2027-02-20'
+    decision_maker: Hospital research office with Charité’s data-protection office
+    rationale: Tier 2 confirmed; controlled transfer proceeds (Tool 2 Outcome 1); models stay internal until
+      leakage testing (Tool 3 Outcome 1).
+  signatories:
+    exporter: {name: Dr S. Example (fictional), title: Vice President for Research, date: '2027-02-25'}
+    importer: {name: Authorised signatory per Charité’s signing rules (not named here), date: '2027-02-25'}
