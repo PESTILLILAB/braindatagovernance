@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Example 19: a project in two stages
+
+- New example 19: hospitals in several countries contribute de-identified MRI to a curating hospital, which publishes them in an online teaching atlas. Each stage is assessed as its own object and pathway: the contribution under an MDTAA (nine modules), the publication under the atlas's terms of use (Tool 4 Step 1A). It shows why defacing at the source hospital matters (Tier 2 instead of Tier 3 transfers) and how rare conditions keep a residual disclosure risk. Built from a researcher's question (details withheld) and answered step by step in ezGov AI; its Tool 1 and Tool 2 cards match ezGov's engine. Legal points marked [verify] (issue #14).
+
 ## 2026-11-30 — Where each tool ends
 
 - Each tool's table, on the site and in the PDFs, now opens with a short line on answering only the rows on your path, and marks the Required action of every row that leaves the questions: **End of this tool**, **Go to the Final Decision** or **Pause until resolved**. The markers are read from the authors' own wording, which is unchanged (issue #15).
