@@ -1,0 +1,48 @@
+# Evidence on how identifiable each kind of brain data is, from the Brain Imaging Privacy expert consensus.
+# The site links to it from the tool steps that ask about identifiability and from each worked example's data.
+# Only links and the consensus's classification words are shown here; its numeric ratings stay on its own site.
+# Its 1–5 ratings are NOT MDTAA tiers: every place that links to it says so.
+
+source:
+  name: Brain Imaging Privacy consensus
+  url: https://brainimagingprivacy.github.io/consensus.html
+  citation: "Pernet et al., An expert consensus on identification likelihood in NeuroImaging data. arXiv:2611.32330 (preprint, 24 November 2026)"
+  checked: "2026-11-30"
+  caveat: >-
+    Expert ratings of each kind of data on two 1–5 scales (re-identification and singling out). They are not
+    measured probabilities and not MDTAA tiers. They assume directly identifying metadata has been removed, do not
+    cover people with visible brain abnormalities, and do not assess imaging combined with demographic or clinical data.
+
+# Tool steps whose question the consensus informs (tool table key: step ids).
+steps:
+  T6: ["5", "8"]
+  T8: ["4"]
+
+# Consensus entries used below: anchor on the consensus page → its data type and classification, as published.
+types:
+  defaced-structural: {label: "Face-removed raw structural data (MRI, CT)", class: Distinctive}
+  raw-structural: {label: "Raw structural MRI or CT", class: Identifiable}
+  raw-fmri: {label: "Raw fMRI", class: Distinctive}
+  research-dmri: {label: "Raw dMRI", class: Distinctive}
+  raw-eeg-meg: {label: "EEG/MEG, raw and preprocessed signals", class: Distinctive}
+
+# Each worked example's data, matched to the nearest consensus entries; a note says where the match is partial.
+examples:
+  s1: {types: [defaced-structural, raw-fmri]}
+  s2: {types: [raw-eeg-meg], note: "Model gradients and trained weights are not rated by the consensus."}
+  s3: {types: [raw-fmri, defaced-structural]}
+  s4: {types: [raw-eeg-meg]}
+  s5: {types: [raw-eeg-meg], note: "Intracranial EEG is not rated separately; scalp EEG/MEG is the nearest entry."}
+  s6: {types: [raw-eeg-meg]}
+  s7: {types: [defaced-structural, research-dmri], note: "Combination with genomic data is outside the consensus's scope."}
+  s9: {types: [raw-eeg-meg], note: "Consumer-grade EEG is not rated separately."}
+  s10: {types: [raw-eeg-meg]}
+  s11: {types: [raw-eeg-meg, defaced-structural]}
+  s12: {types: [raw-eeg-meg], note: "Here the data are directly identified (video, names), so the consensus's assumption that identifying metadata is removed does not hold."}
+  s13: {types: [raw-eeg-meg], note: "Consumer-grade EEG is not rated separately."}
+  s14: {types: [raw-eeg-meg], note: "Intracranial EEG is not rated separately; scalp EEG/MEG is the nearest entry."}
+  s15: {types: [], note: "Model weights and synthetic EEG are not rated by the consensus (its synthetic-data entries cover images)."}
+  s16: {types: [raw-eeg-meg], note: "Linkage with genome sequencing is outside the consensus's scope."}
+  s17: {types: [raw-eeg-meg, defaced-structural]}
+  s18: {types: [raw-eeg-meg]}
+  s19: {types: [defaced-structural], note: "The consensus does not cover people with visible brain abnormalities, which a teaching atlas of clinical cases will include."}

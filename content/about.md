@@ -49,6 +49,10 @@ The law of each country is read and coded by lawyers and legal scholars working 
 
 BRIDGE, the Brain Research International Data Governance and Exchange project, is the community behind this work: regional ambassadors for ethics, law, technology and lived experience, an advisory board, and the workshops in Rio de Janeiro (2024), Marrakesh (2025) and Johannesburg (2025) where the tools were shaped. BRIDGE is funded by Wellcome and powered by INCF; its team and programme are at [bridge.incf.org](https://bridge.incf.org/).
 
+### Related work {#related}
+
+**[Brain Imaging Privacy](https://brainimagingprivacy.github.io/)** is an expert consensus on how identifiable each kind of brain imaging and electrophysiology data is (Pernet et al., [arXiv:2611.32330](https://arxiv.org/abs/2611.32330)). It answers the question our tools ask at the identifiability steps (Tool 1 Steps 5 and 8, Tool 3 Step 4), and the toolkit links to it from those steps and from each worked example. Its 1–5 ratings are expert judgements of identifiability, not MDTAA tiers.
+
 ## Funding {#funding}
 
 The legal analysis, the toolkit and this site are funded by Wellcome through BRIDGE (grant 226486/Z/22/Z, Principal Investigator Franco Pestilli). The views expressed are those of the authors and not of the funder.
