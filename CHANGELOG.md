@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Remote access from abroad is an international transfer
+
+- Tool 2 Step 1 now records an international transfer wherever data are accessed remotely from another country, as decided by the maintainer: examples 2 (training pass: federated training from Germany on data that stay in Lagos), 4 (redesigned remote-access pass), 7 and 8. Examples 17 and 18 already did. No outcome changes: Step 1 records the pathways, and the walk continues as before. Federated training is treated as remote access; say so if a regional co-author reads it otherwise.
+
 ## 2026-11-30 — Review records and contribution process
 
 - Each worked example shows its review status. An example is a **draft awaiting review by a regional co-author**, with its count of open [verify] points, until a review is recorded in `data/reviews.yml` (reviewer as they wish to be credited, role, date, scope and sources). The build refuses a *reviewed* record while the example still has a [verify] point. No reviews are recorded yet, so all 18 examples show as drafts.
