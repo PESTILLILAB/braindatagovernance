@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Walk through each worked example
+
+- Every worked example has a **Walk through this example** button. The walkthrough hides the answers and reveals them one step at a time, with the step highlighted and a card giving the tool's question, the example's answer and the note explaining it. Each tool closes with its result, and the example with its determination, the legal points and the agreement. Back, the arrow keys and Esc work; leaving shows the whole example again. No content changes: the questions come from the tool tables, the answers and notes from the examples.
+
 ## 2026-11-30 — Example 19: a project in two stages
 
 - New example 19: hospitals in several countries contribute de-identified MRI to a curating hospital, which publishes them in an online teaching atlas. Each stage is assessed as its own object and pathway: the contribution under an MDTAA (nine modules), the publication under the atlas's terms of use (Tool 4 Step 1A). It shows why defacing at the source hospital matters (Tier 2 instead of Tier 3 transfers) and how rare conditions keep a residual disclosure risk. Built from a researcher's question (details withheld) and answered step by step in ezGov AI; its Tool 1 and Tool 2 cards match ezGov's engine. Legal points marked [verify] (issue #14).

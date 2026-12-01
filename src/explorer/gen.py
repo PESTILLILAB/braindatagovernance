@@ -1,6 +1,7 @@
 import os; HERE = os.path.dirname(os.path.abspath(__file__))
 import json, html, re, yaml
 import iwf
+import walk
 from stops import GUIDE, LABEL, stop_kind
 DATA = os.path.join(HERE, '..', '..', 'data')
 Y = lambda n: yaml.safe_load(open(os.path.join(DATA, n + '.yml')))
@@ -153,19 +154,33 @@ def review_html(s):
     return (f'<p class="review draft"><b>Draft</b>: awaiting review by a regional co-author{open_txt}. '
             f'<a href="https://github.com/PESTILLILAB/braindatagovernance/blob/main/CONTRIBUTING.md#review-records">How review works</a></p>')
 
+TOOLKEY = {'Tool 1': 'T6', 'Tool 2': 'T7', 'Tool 3': 'T8', 'Tool 4': 'T9'}
+def step_question(tool, step):
+    """The question a worked example's step answers, from the tool tables (the walkthrough shows it); '' if none."""
+    rows = T.get(TOOLKEY.get(tool.split(' (')[0].strip(), ''), [])
+    qcol = next((i for i, h in enumerate(rows[0]) if 'question' in h.lower()), 1) if rows else 1
+    st = str(step).strip()
+    if st.lower().startswith('check'): st = 'Applicability checkpoint'
+    for r in rows[1:]:
+        key = r[0].strip()
+        if key == st or (key.split('.')[0] == st and ('module' in key.lower() or key[len(st):len(st) + 1] == '.' and st in ('1A', '7A'))):
+            return re.sub(r'\s*Example:.*$', '', r[qcol] or '', flags=re.S).strip()
+    return ''
+
 def scen_html(s):
     steps=''
     for t in s['tools']:
-        rows=''.join(f'<tr><td class="k">{E(st)}</td><td class="anscol">{ans_html(a)}</td><td class="m">{E(n)}</td></tr>' for st,a,n in t['steps'])
+        rows=''.join(f'<tr data-step="{E(st)}" data-q="{E(step_question(t["tool"], st))}"><td class="k">{E(st)}</td><td class="anscol">{ans_html(a)}</td><td class="m">{E(n)}</td></tr>' for st,a,n in t['steps'])
         tkey=t["tool"].split(' (')[0].strip(); col=TOOLCOL.get(tkey,'#005981')
         res=re.sub(r'\bTier (\d)\b,?', lambda m: f'<span class="tierbadge" style="background:{TIERS_BY_ID[m.group(1)]["background"]};color:{TIERS_BY_ID[m.group(1)]["text_colour"]}">Tier {m.group(1)}</span>' if m.group(1) in TIERS_BY_ID else m.group(0), E(t["result"]))
         res=REF.sub(lambda m: f'<span class="ref">{m.group(0)}</span>', res)
-        steps+=f'<div class="toolcard" style="border-left:4px solid {col}"><div class="tchead"><span class="stepno" style="color:{col}">{E(t["tool"])}</span><span class="stepq">{res}</span></div><table><thead><tr><th>Step</th><th>Answer</th><th>Note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        steps+=f'<div class="toolcard" data-tool="{E(t["tool"])}" style="border-left:4px solid {col}"><div class="tchead"><span class="stepno" style="color:{col}">{E(t["tool"])}</span><span class="stepq">{res}</span></div><table><thead><tr><th>Step</th><th>Answer</th><th>Note</th></tr></thead><tbody>{rows}</tbody></table></div>'
     legal=''.join(f'<li>{E(x)}</li>' for x in s['legal'])
     counsel=''.join(f'<li>{E(x)}</li>' for x in s['counsel'])
     return f'''<section class="subpanel" id="examples-{s["id"]}">
 <h3>{E(s["title"])}</h3>
 {review_html(s)}
+<button class="walkbtn" type="button">Walk through this example</button>
 <p class="lead">{E(s["setting"])}</p>
 <div class="facts"><b>Data provider</b><span>{E(s["exporter"])}</span><b>Recipient</b><span>{E(s["importer"])}</span><b>Data</b><span>{E(s["datadesc"])}</span><b>Origin regime</b><span>{E(s["origin"])}</span><b>Destination</b><span>{E(s["dest"])}</span><b>Access mode</b><span>{E(s["access"])}</span><b>Determination</b><span><span class="verdict {"neg" if s["verdict_new"].lower().startswith("do not") else "pos"}">{E(s["verdict_new"])}</span></span></div>
 <h4>Path through the tools</h4>
@@ -333,6 +348,7 @@ a{{color:var(--accent)}}
 <footer>Part of <a href="/">{SITE['name']}</a> · © {SITE.get('copyright_year')} {SITE['maintainer']}. All rights reserved for the site name and design. Content is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless stated otherwise; code under the MIT licence. Nothing on this site is legal advice.</footer>
 </section>
 </main>
+<style>{walk.CSS}</style>
 <script>
 {iwf.JS}
 const TABLES={json.dumps({k:len(v) for k,v in T.items()})};
@@ -352,6 +368,7 @@ search.addEventListener('input',filter);
 document.getElementById('expandall').addEventListener('click',()=>document.querySelectorAll('#panel-toolkit .subpanel.active details').forEach(d=>d.open=true));
 document.getElementById('collapseall').addEventListener('click',()=>document.querySelectorAll('#panel-toolkit .subpanel.active details').forEach(d=>d.open=false));
 }})();
+{walk.js()}
 </script>
 </body>
 </html>'''
