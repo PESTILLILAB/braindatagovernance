@@ -2,6 +2,12 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Example 4 consistent with the MDTAA's decision rules
+
+- First pass (downloadable copy): when no lawful pathway can be established at Tool 2 Step 7, the MDTAA routes to Outcome 4 (do not proceed), not Outcome 3; the card now says so, and the remote-access pass is a new assessment.
+- Tool 3: the redesign sets what may leave the environment (reviewed aggregate results; the model stays), so Step 9A is answered Yes and Tool 3 retains the tier. With 9A unanswered, Tool 2 Step 10A would require Outcome 4 for the sharing as well, which the card's Outcome 2 contradicted.
+- Tool 4 Step 7A now answers No, as Tool 2 Step 7A does; the CEP approval's conditions are recorded under Step 19.
+
 ## 2026-11-30 — Brazil's new research-ethics system; two complex examples
 
 - Example 4 (Brazil → United States) follows Brazil's research-ethics system under Law 14.874/2024 and Decree 12.651 of 7 October 2025. The national system (SINEP) has INAEP as its national authority, and ethical review is done by INAEP-credentialed research ethics committees (CEPs), accredited ones for high-risk research. Projects that send data abroad no longer go to CONEP. That last point is from the regional co-author and is marked [verify], because the ClinRegs summary (updated November 2026) says CONEP's responsibilities were redistributed without naming what remains. The redesigned pathway's Outcome 2 now rests on safeguards still to be implemented, not on an approval still pending.
