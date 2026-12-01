@@ -2600,3 +2600,254 @@
   - Does the CEP approval expressly cover remote access from the United States and AI training?
   - Are access logs and approved aggregate outputs personal data that need the ANPD clauses, or anonymous?
   - Which records came from the art. 13 database, and are they kept apart from the hospital’s own clinical data?
+- id: s19
+  short: Many hospitals → public teaching atlas (two stages)
+  region: Worldwide → Latin America → public
+  title: Hospitals in several countries contribute de-identified MRI to a curating hospital, which publishes them in an online
+    teaching atlas
+  setting: 'An international clinical society builds an online teaching atlas of epilepsy imaging for clinicians. Neurologists
+    at hospitals in several countries contribute example MRI datasets with a synopsis; a university hospital in Latin America
+    curates and publishes them. The project has two stages, and each is assessed as its own object and pathway: the contribution
+    (a controlled transfer between known institutions across borders, governed by an MDTAA) and the publication (a public
+    release, governed by the atlas''s terms of use). Defacing and removing headers at the source hospital, before anything
+    is sent, keeps the contribution at Tier 2; images sent before defacing would be Tier 3 transfers of identifiable clinical
+    images. An illustrative case built from a researcher''s question, answered step by step in ezGov AI.'
+  exporter: Contributing hospitals in several countries (ethics or legal office approval for educational publication at each
+    [verify]); each keeps its code list.
+  importer: Curating university hospital in Latin America (releasing organisation); a named cloud provider hosts the atlas
+    under contract; registered clinicians worldwide as users.
+  datadesc: Defaced clinical MRI datasets without DICOM headers, dates replaced by age bands, each with a condition synopsis;
+    some conditions rare.
+  data: Clinical MRI, defaced and de-identified; condition synopses
+  origin: Several countries (law of each contributing hospital)
+  dest: Latin America, then public release
+  access: 'Contribution: copies to the curator; publication: viewing and download for registered users'
+  tools:
+  - tool: Tool 1 (contributed images)
+    result: 'Tier 2, confirmed: defaced and stripped at the source hospital, which keeps the code list.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: ''
+    - step: 2A
+      answer: 'No'
+      note: No model is involved.
+    - step: '3'
+      answer: 'No'
+      note: They are the original MRI datasets, de-identified.
+    - step: '5'
+      answer: 'No'
+      note: 'No: the hospitals deface the scans and remove the headers before sending.'
+    - step: '6'
+      answer: 'Yes'
+      note: 'Yes: each hospital keeps its own code list.'
+    - step: Final
+      answer: Tier 2, confirmed
+      note: ''
+  - tool: Tool 2 (contribution, controlled access)
+    result: Outcome 1 — Proceed, subject to the approvals already documented at each contributing hospital.
+    steps:
+    - step: '1'
+      answer: Share with another institution; International transfer
+      note: Hospitals in other countries send the datasets to our university hospital.
+    - step: '3'
+      answer: Named controlled-access recipients
+      note: The curating team at the university hospital.
+    - step: 4A
+      answer: 'Yes'
+      note: 'Yes: the curating team is named in the agreement, and the datasets are stored on the hospital''s own servers;
+        no sub-processors.'
+    - step: '5'
+      answer: Downloadable copy
+      note: They send us copies.
+    - step: '6'
+      answer: 'Yes'
+      note: Yes, from several countries to ours.
+    - step: '7'
+      answer: 'Yes'
+      note: 'Yes: every hospital''s ethics or legal office approved this use, and all sign the contribution agreement.'
+    - step: 7A
+      answer: 'No'
+      note: No.
+    - step: 8A
+      answer: 'Yes'
+      note: Yes, our hospital stores them securely and only the curating team can see them.
+    - step: 9A
+      answer: 'No'
+      note: No.
+    - step: 10A
+      answer: 'No'
+      note: No.
+    - step: 11A
+      answer: 'No'
+      note: 'No: the approved purpose is the teaching atlas.'
+    - step: 12A
+      answer: 'Yes'
+      note: 'Yes: after review we publish them on the atlas, which the agreement allows.'
+    - step: '13'
+      answer: 'Yes'
+      note: Yes, all in place before the first dataset arrives.
+  - tool: Tool 3 (contributed images)
+    result: 'Not required: defacing and header removal are routine preprocessing; no derived artefact or model.'
+    steps:
+    - step: '1'
+      answer: 'No'
+      note: No, we only review and publish the images; no derived data or models.
+  - tool: Tool 4 (contribution agreement)
+    result: 'One MDTAA between the contributing hospitals and the curating hospital, with nine modules: baseline, cross-border
+      transfer, onward transfer limited to publication on the atlas, no other onward transfer, permitted inference and prohibited
+      use, return and deletion, benefit sharing (authorship credit), project-specific (each hospital''s conditions) and contractual
+      coordination with the atlas terms.'
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: Yes, the contribution agreement between the hospitals and the university hospital is an MDTAA.
+    - step: '5'
+      answer: 'No'
+      note: No.
+    - step: '7'
+      answer: 'No'
+      note: No, the datasets go to the hospital's own servers.
+    - step: '9'
+      answer: 'Yes'
+      note: 'Yes: apart from publication on the atlas, nothing may be passed to anyone else without the contributing hospital''s
+        approval.'
+    - step: '10'
+      answer: 'No'
+      note: No.
+    - step: '11'
+      answer: 'No'
+      note: 'No: the purpose is education, the teaching atlas.'
+    - step: '13'
+      answer: 'Yes'
+      note: 'Yes: no attempt to identify a patient, and no use beyond teaching.'
+    - step: '14'
+      answer: 'No'
+      note: No.
+    - step: '15'
+      answer: 'Yes'
+      note: 'Yes: datasets not published are deleted, and a hospital can withdraw a case.'
+    - step: '16'
+      answer: 'No'
+      note: No.
+    - step: '17'
+      answer: 'No'
+      note: No.
+    - step: '18'
+      answer: 'Yes'
+      note: 'Yes: contributing neurologists are credited as authors of their entries.'
+    - step: '19'
+      answer: 'Yes'
+      note: 'Yes: each hospital''s own conditions for educational publication.'
+    - step: '20'
+      answer: 'Yes'
+      note: 'Yes: the atlas''s terms of use and the hosting contract.'
+  - tool: Tool 1 (published images)
+    result: 'Tier 2, confirmed: no code or key in the published copy, but rare conditions keep a residual disclosure risk.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: ''
+    - step: 2A
+      answer: 'No'
+      note: No model is involved.
+    - step: '3'
+      answer: 'No'
+      note: They are the original images, de-identified.
+    - step: '5'
+      answer: 'No'
+      note: 'No: defaced, headers removed, ages in bands.'
+    - step: '6'
+      answer: 'No'
+      note: 'No: the published copy carries no code; the code lists stay at the hospitals.'
+    - step: '7'
+      answer: 'No'
+      note: No, individual patients' scans.
+    - step: '8'
+      answer: 'Yes'
+      note: Possibly for rare conditions, which is why each case is reviewed before publication.
+    - step: Final
+      answer: Tier 2, confirmed
+      note: ''
+  - tool: Tool 2 (public release)
+    result: Outcome 1 — Proceed, subject to the approvals documented, with release-specific safeguards in place before launch.
+    steps:
+    - step: '1'
+      answer: Public/open-access release
+      note: We publish them on the atlas.
+    - step: '3'
+      answer: Public/open-access release
+      note: 'Registered clinicians anywhere: it is a public resource.'
+    - step: 4B
+      answer: 'Yes'
+      note: 'Yes: the university hospital releases them, hosted by a named cloud provider under contract.'
+    - step: '5'
+      answer: Public download/open-access repository/API release
+      note: Viewing and download of complete datasets for registered users.
+    - step: '6'
+      answer: Public-release pathway — future user locations unknown/unbounded
+      note: Anyone anywhere can register.
+    - step: '7'
+      answer: 'Yes'
+      note: 'Yes: every contributing hospital approved publication on the atlas.'
+    - step: 7A
+      answer: 'No'
+      note: No.
+    - step: 8B
+      answer: 'Yes'
+      note: 'Yes: defacing, no headers or dates, no hospital named on case pages, disclosure review of rare cases, registration,
+        terms and takedown.'
+    - step: 9B
+      answer: 'No'
+      note: 'No: with no hospital, dates or codes published, there is nothing to link to.'
+    - step: 10B
+      answer: No — AI/ML reuse is restricted under release conditions
+      note: The terms prohibit training AI models.
+    - step: 11B
+      answer: 'No'
+      note: 'No: the terms allow education and research only.'
+    - step: 12B
+      answer: 'No'
+      note: 'No: the terms prohibit redistribution.'
+    - step: '13'
+      answer: 'Yes'
+      note: Yes, all in place before launch.
+  - tool: Tool 3 (published images)
+    result: Not required.
+    steps:
+    - step: '1'
+      answer: 'No'
+      note: No.
+  - tool: Tool 4 (public release)
+    result: 'MDTAA not used for the public: the atlas''s terms of use govern the release (Step 1A).'
+    steps:
+    - step: '1'
+      answer: 'No'
+      note: 'No: the public is governed by the atlas''s terms, not an MDTAA.'
+    - step: 1A
+      answer: 'Yes'
+      note: Yes, the atlas's terms of use govern the release.
+  verdict_new: 'Proceed in two stages: contribution under an MDTAA, publication under the atlas terms'
+  legal:
+  - 'Clinical images used for education, not research: whether consent, a waiver or a statutory exemption allows publication
+    depends on each contributing country''s law and each hospital''s rules [verify].'
+  - The contribution is an international transfer of health data from each contributing country; its own transfer rules apply
+    (see the legal landscape for mapped countries) [verify].
+  - Defacing and header removal before sending lower the transfer from identifiable (Tier 3) to de-identified participant-level
+    data (Tier 2).
+  - 'Rare conditions keep a residual disclosure risk after de-identification (Tool 1 Step 8): review each case, and do not
+    name the contributing hospital on case pages.'
+  - 'A public viewer still allows screenshots and export, so the release is assessed as a public download (proposed as a separate
+    answer, issue #12).'
+  counsel:
+  - Does each contributing hospital's consent or law allow publication of de-identified images for education, and is a waiver
+    needed?
+  - Who is the releasing organisation, and does the hosting contract meet the curating hospital's obligations?
+  - Are the atlas terms (no re-identification, no redistribution, no AI training) enforceable against registered users in
+    practice?
