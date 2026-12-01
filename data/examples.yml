@@ -198,8 +198,8 @@
         under the MDTAA, pending approvals would hold the pathway at Step 13 instead.
       steps:
         - step: '1'
-          answer: Share with another institution; cloud-hosted access; AI platform access
-          note: ''
+          answer: Share with another institution; international transfer; cloud-hosted access; AI platform access
+          note: The consortium trains from Germany on data that stays in Lagos; remote access from another country counts as an international transfer.
         - step: '2'
           answer: 'Yes'
           note: Tier 2.
@@ -603,8 +603,8 @@
         the CEP approval is in place before this pass, since pending approvals would hold the pathway at Step 13.
       steps:
         - step: '1'
-          answer: Cloud-hosted access
-          note: ''
+          answer: International transfer; cloud-hosted access
+          note: Remote access from another country counts as an international transfer.
         - step: '3'
           answer: Named controlled-access recipient
           note: ''
@@ -1039,8 +1039,8 @@
       result: Outcome 2 — Proceed after the s. 17 PIA and the written agreement are documented.
       steps:
         - step: '1'
-          answer: Share with another institution; cloud-hosted access
-          note: ''
+          answer: Share with another institution; international transfer; cloud-hosted access
+          note: Remote access from another country counts as an international transfer.
         - step: '2'
           answer: 'Yes'
           note: ''
@@ -1171,8 +1171,8 @@
       result: Outcome 1 — Proceed within the permit.
       steps:
         - step: '1'
-          answer: Cloud-hosted access
-          note: ''
+          answer: International transfer; cloud-hosted access
+          note: Remote access from another country counts as an international transfer.
         - step: '2'
           answer: 'Yes'
           note: ''
