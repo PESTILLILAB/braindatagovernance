@@ -8,6 +8,7 @@ Y = lambda n: yaml.safe_load(open(os.path.join(DATA, n + '.yml')))
 SITE = Y('site')
 SCENARIOS = Y('examples')
 AGREEMENT = Y('agreement_details')   # illustrative Schedule details per example id (optional)
+EVIDENCE = Y('evidence')                  # identifiability evidence (Brain Imaging Privacy consensus): links per step and example
 REVIEWS = {r['example']: r for r in (Y('reviews') or [])}   # review records per example id (CONTRIBUTING.md, Review records)
 for _s in SCENARIOS:                       # steps as (step, answer, note) tuples, as the renderer expects
     for _t in _s['tools']: _t['steps'] = [(x['step'], x['answer'], x['note']) for x in _t['steps']]
@@ -47,6 +48,27 @@ def step_tag(step, key):
     if step.endswith('B'): return '<span class="ptag pb">public release</span>'
     return ''
 
+# ---------- identifiability evidence (data/evidence.yml)
+NOT_TIERS = 'Its 1–5 ratings are expert judgements of identifiability, not MDTAA tiers.'
+def evidence_step(key, step):
+    """A line under a tool step that asks about identifiability, linking to the consensus."""
+    if step not in EVIDENCE['steps'].get(key, []): return ''
+    src = EVIDENCE['source']
+    return (f'<p class="evidence"><b>Evidence:</b> how identifiable each kind of brain data is, by expert consensus: '
+            f'<a href="{E(src["url"])}">{E(src["name"])}</a>. {E(NOT_TIERS)}</p>')
+
+def evidence_html(s):
+    """The example's data matched to the consensus entries, with what the consensus does not cover."""
+    ex = EVIDENCE['examples'].get(s['id'])
+    if not ex: return ''
+    src, types = EVIDENCE['source'], EVIDENCE['types']
+    items = ''.join(f'<li><a href="{E(src["url"])}#{E(t)}">{E(types[t]["label"])}</a>: <b>{E(types[t]["class"])}</b></li>' for t in ex['types'])
+    note = f'<p class="m">{E(ex["note"])}</p>' if ex.get('note') else ''
+    return (f'<div class="evidencebox"><h4>How identifiable is this kind of data?</h4>'
+            + (f'<ul>{items}</ul>' if items else '') + note +
+            f'<p class="m">Classification from the <a href="{E(src["url"])}">{E(src["name"])}</a> '
+            f'({E(src["citation"])}; checked {E(src["checked"])}). {E(src["caveat"])}</p></div>')
+
 # ---------- toolkit tables -> accordion html
 def tool_html(key, title, cols):
     rows = T[key]; hdr = rows[0]; body = rows[1:]
@@ -85,7 +107,7 @@ def tool_html(key, title, cols):
                 elif i == tier_col: tds.append(f'<td class="tiercol">{tier_html(c)}</td>')
                 else: tds.append(f'<td>{mark}{action_html(c)}</td>')
             out.append('<tr>' + ''.join(tds) + '</tr>')
-        out.append('</tbody></table></details>')
+        out.append('</tbody></table>' + evidence_step(key, g['step']) + '</details>')
     out.append('</div>')
     return '\n'.join(out)
 
@@ -183,6 +205,7 @@ def scen_html(s):
 <button class="walkbtn" type="button">Walk through this example</button>
 <p class="lead">{E(s["setting"])}</p>
 <div class="facts"><b>Data provider</b><span>{E(s["exporter"])}</span><b>Recipient</b><span>{E(s["importer"])}</span><b>Data</b><span>{E(s["datadesc"])}</span><b>Origin regime</b><span>{E(s["origin"])}</span><b>Destination</b><span>{E(s["dest"])}</span><b>Access mode</b><span>{E(s["access"])}</span><b>Determination</b><span><span class="verdict {"neg" if s["verdict_new"].lower().startswith("do not") else "pos"}">{E(s["verdict_new"])}</span></span></div>
+{evidence_html(s)}
 <h4>Path through the tools</h4>
 {steps}
 <div class="two"><div><h4>Legal points that decide the case</h4><ul>{legal}</ul></div><div><h4>Questions to put to counsel</h4><ul>{counsel}</ul></div></div>
@@ -249,6 +272,7 @@ table{{border-collapse:collapse;width:100%;font-size:.9rem}} th,td{{text-align:l
 tr.chg td{{background:var(--new)}}
 td.k{{font-family:var(--mono);white-space:nowrap}} td.m{{color:var(--muted)}}
 .tablewrap{{overflow-x:auto}}
+.evidence{{font-size:.88rem;color:var(--muted);margin:8px 0 4px}} .evidencebox{{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 0 16px}} .evidencebox h4{{margin:0 0 6px}} .evidencebox ul{{margin:0 0 6px;padding-left:1.2em}} .evidencebox .m{{font-size:.85rem;margin:4px 0}}
 .steps .note{{margin:10px 0}} .note{{background:var(--tier);border-left:3px solid var(--accent);padding:8px 12px;margin:0 0 8px;font-size:.9rem;color:var(--muted)}} .note.chg{{background:var(--new);border-left-color:var(--newline);color:var(--fg)}}
 .controls{{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:.9rem}} .controls button.sub{{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline}}
 .controls input[type=search]{{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);min-width:240px}}
@@ -334,6 +358,8 @@ a{{color:var(--accent)}}
 <section class="panel" id="panel-about">
 <h2>Sources and status</h2>
 <p>The four tools are published in the study <i>A decision support toolkit for AI-ready neuroscience data governance</i> (Botes et al., 2026), where they appear as Supplementary Tables 6–9; this is version {SITE['toolkit_version']}. The study’s compatibility matrix, network and maps are interactive in the <a href="/toolkit/legal-landscape/">Legal landscape</a>. Legal statements reflect the law in force at {SITE['legal_content_date']}; items marked [verify] in the examples await confirmation by the regional co-authors. Nothing on this site is legal advice.</p>
+<h3>Evidence on identifiability</h3>
+<p>{E(EVIDENCE["source"]["citation"])}. The worked examples and the identifiability steps of Tools 1 and 3 link to its <a href="{E(EVIDENCE["source"]["url"])}">consensus tables</a>; its 1–5 ratings are not MDTAA tiers.</p>
 <h3>Principal legal sources used in the examples</h3>
 <ul>
 <li>European Commission adequacy decisions (Argentina, Uruguay, UK renewal 19 Dec 2025, Brazil C(2026) 373 of 26 Jan 2026); EU SCCs, Decision (EU) 2021/914; EDPB Opinion 28/2024; CJEU C-413/23 P (4 Sept 2025); Regulation (EU) 2025/327 (EHDS); AI Act as amended by the Digital Omnibus (June 2026).</li>

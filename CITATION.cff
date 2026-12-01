@@ -39,3 +39,15 @@ authors:
   - family-names: "Pestilli"
     given-names: "F"
   - name: "Global Brain Governance (BRIDGE)"
+references:
+  - type: article
+    title: "An expert consensus on identification likelihood in NeuroImaging data"
+    authors:
+      - family-names: "Pernet"
+        given-names: "Cyril"
+      - name: "et al."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.32330"
+    url: "https://arxiv.org/abs/2611.32330"

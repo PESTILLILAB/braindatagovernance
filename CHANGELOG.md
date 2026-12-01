@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Evidence on identifiability
+
+- The identifiability steps (Tool 1 Steps 5 and 8, Tool 3 Step 4) and every worked example now link to the [Brain Imaging Privacy](https://brainimagingprivacy.github.io/consensus.html) expert consensus (Pernet et al., arXiv:2611.32330). Each example matches its data to the nearest consensus entries, shows the consensus's classification (Identifiable, Distinctive or Low likelihood) and says where the consensus does not reach: intracranial and consumer EEG, models, genomic linkage, and people with visible brain abnormalities. Its 1–5 ratings are not MDTAA tiers, and every link says so. No legal content changes; the matches are in `data/evidence.yml`.
+
 ## 2026-11-30 — Walk through each worked example
 
 - Every worked example has a **Walk through this example** button. The walkthrough hides the answers and reveals them one step at a time, with the step highlighted and a card giving the tool's question, the example's answer and the note explaining it. Each tool closes with its result, and the example with its determination, the legal points and the agreement. Back, the arrow keys and Esc work; leaving shows the whole example again. No content changes: the questions come from the tool tables, the answers and notes from the examples.
