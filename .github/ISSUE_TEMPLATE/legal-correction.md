@@ -13,4 +13,10 @@ labels: legal-content
 
 **What it should say**, with the instrument, article and date:
 
+**Source** we can read (link to the official text, a regulator's page, or a reference such as ClinRegs):
+
+**Date the change took effect**:
+
 **Your role** (lawyer, DPO, repository manager, ethics committee, researcher):
+
+**May we credit you by name in the changelog?** (yes, with the name to use / no)

@@ -1,9 +1,11 @@
-# Builds the site from content/, data/ and templates/ and publishes it to GitHub Pages on every push to main.
+# Builds the site from content/, data/ and templates/ on every pull request (the check reviewers rely on) and
+# publishes it to GitHub Pages on every push to main.
 # Repository settings → Pages → Source must be set to "GitHub Actions".
 name: Build and deploy
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -18,8 +20,10 @@ jobs:
       - name: Build
         run: ./build.sh
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with: { path: _site }
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
