@@ -1,6 +1,7 @@
 import os; HERE = os.path.dirname(os.path.abspath(__file__))
 import json, html, re, yaml
 import iwf
+from stops import GUIDE, LABEL, stop_kind
 DATA = os.path.join(HERE, '..', '..', 'data')
 Y = lambda n: yaml.safe_load(open(os.path.join(DATA, n + '.yml')))
 SITE = Y('site')
@@ -48,7 +49,9 @@ def step_tag(step, key):
 # ---------- toolkit tables -> accordion html
 def tool_html(key, title, cols):
     rows = T[key]; hdr = rows[0]; body = rows[1:]
-    out = [f'<h3><span class="toolsq" style="background:{TOOLCOL[key]}"></span>{E(title)}</h3>', f'<div class="steps" style="border-left:4px solid {TOOLCOL[key]}">']
+    out = [f'<h3><span class="toolsq" style="background:{TOOLCOL[key]}"></span>{E(title)}</h3>', f'<p class="stopguide">{E(GUIDE)}</p>',
+           f'<div class="steps" style="border-left:4px solid {TOOLCOL[key]}">']
+    acts = {i for i, h in enumerate(hdr) if 'action' in h.lower() or h.lower().startswith('if ')}   # cells that say where to go next
     # group by step
     groups = []; cur = None
     for r in body:
@@ -75,9 +78,11 @@ def tool_html(key, title, cols):
         for cells, changed in g['rows']:
             tds = []
             for i, c in enumerate(cells[2:], start=2):
-                if i == 2: tds.append(f'<td class="anscol">{ans_html(c)}</td>')
+                k = stop_kind(c) if i in acts else None
+                mark = f'<span class="stopmark {k}">{E(LABEL[k])}</span>' if k else ''
+                if i == 2 and i not in acts: tds.append(f'<td class="anscol">{ans_html(c)}</td>')
                 elif i == tier_col: tds.append(f'<td class="tiercol">{tier_html(c)}</td>')
-                else: tds.append(f'<td>{action_html(c)}</td>')
+                else: tds.append(f'<td>{mark}{action_html(c)}</td>')
             out.append('<tr>' + ''.join(tds) + '</tr>')
         out.append('</tbody></table></details>')
     out.append('</div>')
@@ -238,7 +243,7 @@ td.k{{font-family:var(--mono);white-space:nowrap}} td.m{{color:var(--muted)}}
 .lane{{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start}} .lanehead{{font-weight:600;font-size:.9rem;padding-top:6px}}
 .chips{{display:flex;flex-wrap:wrap;gap:6px}} .chip{{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.82rem}} .chip b{{font-family:var(--mono);color:var(--accent);font-weight:500;margin-right:4px}} .chip.res{{background:var(--tier);border-color:var(--accent);font-weight:600}}
 .callout{{border-left:3px solid var(--old);background:var(--panel);padding:10px 14px;margin:14px 0;font-size:.95rem}}
-.review{{font-size:.85rem;margin:-4px 0 10px;padding:6px 12px;border-radius:6px;border:1px solid var(--line)}} .review.draft{{background:#fff8e6;border-color:#f0d9a0}} .review.ok{{background:#eef7ee;border-color:#b9dcb9}} .agree{{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 20px}} .agree summary{{cursor:pointer;font-weight:600}} .agree h5{{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}} .ad{{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:.88rem}} .ad dt{{color:var(--muted)}} .ad dd{{margin:0}} .ad .ad{{font-size:inherit}} .agree ul{{margin:2px 0;padding-left:1.1em}} @media (max-width:560px){{.ad{{grid-template-columns:1fr}} .ad dd{{margin-bottom:6px}}}}
+.stopguide{{font-size:.85rem;color:var(--muted);margin:-4px 0 10px}} .stopmark{{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 6px 4px 0}} .stopmark.end{{background:#a9262c;color:#fff}} .stopmark.final{{background:#005981;color:#fff}} .stopmark.pause{{background:#fff3c4;color:#6b5200;border:1px solid #e0c56a}} .review{{font-size:.85rem;margin:-4px 0 10px;padding:6px 12px;border-radius:6px;border:1px solid var(--line)}} .review.draft{{background:#fff8e6;border-color:#f0d9a0}} .review.ok{{background:#eef7ee;border-color:#b9dcb9}} .agree{{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 20px}} .agree summary{{cursor:pointer;font-weight:600}} .agree h5{{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}} .ad{{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:.88rem}} .ad dt{{color:var(--muted)}} .ad dd{{margin:0}} .ad .ad{{font-size:inherit}} .agree ul{{margin:2px 0;padding-left:1.1em}} @media (max-width:560px){{.ad{{grid-template-columns:1fr}} .ad dd{{margin-bottom:6px}}}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 20px 14px;margin-top:18px}} .two h4{{margin-top:.9rem}}
 .toolcard{{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}} .toolcard .tchead{{display:flex;gap:12px;align-items:baseline;padding:9px 14px;background:var(--tier);border-bottom:1px solid var(--line)}} .toolcard .tchead .stepno{{min-width:0}} .toolcard .tchead .stepq{{font-weight:600}} .toolcard table{{font-size:.88rem}} .toolcard td,.toolcard th{{padding:7px 14px}} .toolcard thead th{{border-top:0}}
 figure{{margin:0 0 18px;padding:0}} .iwf-legend button.sub{{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}} figcaption{{color:var(--muted);font-size:.9rem;margin-top:8px}}
