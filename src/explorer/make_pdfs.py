@@ -1,6 +1,8 @@
 import os; HERE = os.path.dirname(os.path.abspath(__file__)); PDF = os.path.join(HERE,'..','..','_build','pdf')   # intermediate HTML; the PDFs themselves go to toolkit/pdf (see topdf.js)
 import json, html, subprocess, os
-import yaml
+import yaml, sys
+sys.path.insert(0, HERE)
+from stops import GUIDE, LABEL, stop_kind
 T = yaml.safe_load(open(os.path.join(HERE, '..', '..', 'data', 'tools.yml')))
 E = lambda s: html.escape(str(s))
 TOOLS = [
@@ -21,11 +23,17 @@ th,td{border:1px solid #b9c0c8;padding:4pt 5pt;vertical-align:top;font-size:8pt;
 th{background:#d9e2f3;font-weight:700;text-align:left}
 thead{display:table-header-group} tr{page-break-inside:avoid}
 td.band{background:#ededed;font-style:italic}
+b.stop{font-size:7.5pt;color:#a9262c;text-transform:uppercase;letter-spacing:.03em}
+p.guide{font-size:8.5pt;margin:0 0 6pt;padding:4pt 6pt;border-left:3pt solid #a9262c;background:#faf3f3}
 .legend{font-size:8pt;color:#555;margin:0 0 6pt} .legend i{display:inline-block;width:14pt;height:8pt;border:1px solid #b38600;background:#fff3c4;vertical-align:middle;margin-right:3pt}
 footer{font-size:7.5pt;color:#666;margin-top:8pt}
 '''
 def table_html(key):
     rows=T[key]; hdr=rows[0]; n=len(hdr)
+    acts={i for i,h in enumerate(hdr) if 'action' in h.lower() or h.lower().startswith('if ')}
+    def cell(i,x):
+        k=stop_kind(x) if i in acts else None
+        return f'<td>{f"<b class=stop>■ {E(LABEL[k])}</b><br>" if k else ""}{E(x)}</td>'
     widths={5:['6%','34%','12%','12%','36%'],4:['6%','36%','15%','43%']}[n]
     out=['<table><colgroup>'+''.join(f'<col style="width:{w}">' for w in widths)+'</colgroup><thead><tr>'+''.join(f'<th>{E(h)}</th>' for h in hdr)+'</tr></thead><tbody>']
     for r in rows[1:]:
@@ -33,7 +41,7 @@ def table_html(key):
         while len(c)<n: c.append('')
         if sum(1 for x in c if x)==1 and c[0]:
             out.append(f'<tr><td colspan="{n}" class="band{" chg" if chg else ""}">{E(c[0])}</td></tr>'); continue
-        out.append(f'<tr class="{"chg" if chg else ""}">'+''.join(f'<td>{E(x)}</td>' for x in c)+'</tr>')
+        out.append(f'<tr class="{"chg" if chg else ""}">'+''.join(cell(i,x) for i,x in enumerate(c))+'</tr>')
     out.append('</tbody></table>'); return ''.join(out)
 
 def doc(parts, title):
@@ -41,7 +49,7 @@ def doc(parts, title):
     return f'<!doctype html><html><head><meta charset="utf-8"><title>{E(title)}</title><style>{CSS}</style></head><body>{body}<footer>Neurodata Governance Toolkit, version 1.0 (October 2026). Governance decision support only; not legal advice.</footer></body></html>'
 
 def tool_part(key,short,name,sub,desc):
-    extra = ''
+    extra = f'<p class="guide">{E(GUIDE)}</p>'
     return f'<h1>{E(short)} — {E(name)}</h1><p class="sub">{E(sub)}</p><p class="desc">{E(desc)}</p>{extra}{table_html(key)}'
 
 os.makedirs(PDF,exist_ok=True)

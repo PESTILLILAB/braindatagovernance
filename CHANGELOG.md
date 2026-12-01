@@ -2,6 +2,10 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Where each tool ends
+
+- Each tool's table, on the site and in the PDFs, now opens with a short line on answering only the rows on your path, and marks the Required action of every row that leaves the questions: **End of this tool**, **Go to the Final Decision** or **Pause until resolved**. The markers are read from the authors' own wording, which is unchanged (issue #15).
+
 ## 2026-11-30 — Remote access from abroad is an international transfer
 
 - Tool 2 Step 1 now records an international transfer wherever data are accessed remotely from another country, as decided by the maintainer: examples 2 (training pass: federated training from Germany on data that stay in Lagos), 4 (redesigned remote-access pass), 7 and 8. Examples 17 and 18 already did. No outcome changes: Step 1 records the pathways, and the walk continues as before. Federated training is treated as remote access; say so if a regional co-author reads it otherwise.
