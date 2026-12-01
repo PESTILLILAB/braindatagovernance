@@ -2,6 +2,13 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Review records and contribution process
+
+- Each worked example shows its review status. An example is a **draft awaiting review by a regional co-author**, with its count of open [verify] points, until a review is recorded in `data/reviews.yml` (reviewer as they wish to be credited, role, date, scope and sources). The build refuses a *reviewed* record while the example still has a [verify] point. No reviews are recorded yet, so all 18 examples show as drafts.
+- `CONTRIBUTING.md` sets out the four kinds of statement (law, expert judgement, interpretation, illustration), who reviews what, how reviews are recorded here and in `data/reviews.yml`, and how contributors are credited.
+- The issue forms ask for a readable source, the date a legal change took effect, and whether the contributor may be credited by name. The pull-request checklist asks for the review record.
+- `CITATION.cff` added, with the authors as listed under *How to cite*.
+
 ## 2026-11-30 — Example 4 consistent with the MDTAA's decision rules
 
 - First pass (downloadable copy): when no lawful pathway can be established at Tool 2 Step 7, the MDTAA routes to Outcome 4 (do not proceed), not Outcome 3; the card now says so, and the remote-access pass is a new assessment.

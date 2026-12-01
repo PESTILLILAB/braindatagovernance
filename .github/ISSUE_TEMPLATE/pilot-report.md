@@ -14,3 +14,5 @@ labels: pilot
 **What did not, or was unclear**:
 
 **What your legal, ethics or repository office said about the record**:
+
+**May we credit you by name in the changelog?** (yes, with the name to use / no)

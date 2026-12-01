@@ -1,0 +1,14 @@
+# Review records for the worked examples (CONTRIBUTING.md, "Review records").
+# An example with no record here is shown as a draft awaiting regional review, with its count of open
+# [verify] points. Record a review only after the reviewer has agreed to be named, and resolve every
+# [verify] point in the example first: the build refuses a "reviewed" record while one remains.
+#
+# - example: s4                      # the example's id in data/examples.yml
+#   status: reviewed                 # reviewed | draft
+#   reviewers:
+#     - name: A. Reviewer            # as the reviewer wishes to be credited
+#       role: regional co-author, Brazil
+#   date: "2027-01-15"
+#   scope: Brazilian law (LGPD, SINEP) as of January 2027
+#   sources: [LGPD art. 13, Law 14.874/2024, Decree 12.651/2025]
+[]

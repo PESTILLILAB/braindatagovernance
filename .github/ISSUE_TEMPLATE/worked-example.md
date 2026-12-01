@@ -16,3 +16,5 @@ labels: example
 **What happened, or what you expect the toolkit to decide**:
 
 **Anything that must stay confidential** (we anonymise examples):
+
+**May we credit you by name in the changelog?** (yes, with the name to use / no)

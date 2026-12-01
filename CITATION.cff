@@ -1,0 +1,41 @@
+# How to cite the Neurodata Governance Toolkit. Authors as listed in data/citations.yml (the site's
+# "How to cite"); keep the two in step. Regional reviewers are credited in data/reviews.yml and CHANGELOG.md.
+cff-version: 1.2.0
+message: "If you use the Neurodata Governance Toolkit, please cite it as below."
+title: "A decision support toolkit for AI-ready neuroscience data governance (Neurodata Governance Toolkit)"
+version: "1.1"
+date-released: 2026-10-29
+url: https://braindatagovernance.org/toolkit/
+repository-code: https://github.com/PESTILLILAB/braindatagovernance
+license: CC-BY-4.0
+type: software
+authors:
+  - family-names: "Botes"
+    given-names: "M"
+  - family-names: "Mendes"
+    given-names: "A"
+  - family-names: "Huffman"
+    given-names: "B"
+  - family-names: "Fleischaker"
+    given-names: "M"
+  - family-names: "Staunton"
+    given-names: "C"
+  - family-names: "Townsend"
+    given-names: "B"
+  - family-names: "Ogendi"
+    given-names: "P"
+  - family-names: "Abdulrauf"
+    given-names: "L"
+  - family-names: "Parziale"
+    given-names: "A"
+  - family-names: "Skoczylas-Kizak"
+    given-names: "G"
+  - family-names: "Eke"
+    given-names: "D"
+  - family-names: "Chavarriaga"
+    given-names: "R"
+  - family-names: "Porter"
+    given-names: "BM"
+  - family-names: "Pestilli"
+    given-names: "F"
+  - name: "Global Brain Governance (BRIDGE)"

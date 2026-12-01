@@ -6,6 +6,7 @@ Y = lambda n: yaml.safe_load(open(os.path.join(DATA, n + '.yml')))
 SITE = Y('site')
 SCENARIOS = Y('examples')
 AGREEMENT = Y('agreement_details')   # illustrative Schedule details per example id (optional)
+REVIEWS = {r['example']: r for r in (Y('reviews') or [])}   # review records per example id (CONTRIBUTING.md, Review records)
 for _s in SCENARIOS:                       # steps as (step, answer, note) tuples, as the renderer expects
     for _t in _s['tools']: _t['steps'] = [(x['step'], x['answer'], x['note']) for x in _t['steps']]
 from tiers import tiers_html, TIER_CSS
@@ -128,6 +129,25 @@ def agreement_html(s):
     return (f'<details class="agree"><summary>Agreement details (illustrative)</summary><p class="m">Every person, reference, date and '
             f'contact here is invented, to show how the MDTAA Schedules are completed. {E(a.get("note", ""))}</p>{groups}</details>')
 
+def open_points(s):
+    """[verify] markers in an example and its agreement details: statements awaiting a regional reviewer."""
+    return json.dumps([s, AGREEMENT.get(s['id'])], ensure_ascii=False).count('[verify]')
+
+def review_html(s):
+    """The example's review status, as recorded in data/reviews.yml; an example without a record is a draft."""
+    r, n = REVIEWS.get(s['id']), open_points(s)
+    if r and r.get('status') == 'reviewed':
+        if n:
+            raise SystemExit(f"examples: {s['id']} is recorded as reviewed but still has {n} [verify] point(s)")
+        if not r.get('reviewers') or not r.get('date'):
+            raise SystemExit(f"reviews: {s['id']} is reviewed but names no reviewer or date")
+        who = '; '.join(E(x['name'] + (f" ({x['role']})" if x.get('role') else '')) for x in r['reviewers'])
+        scope = f' · {E(r["scope"])}' if r.get('scope') else ''
+        return f'<p class="review ok"><b>Reviewed</b> by {who}, {E(r["date"])}{scope}</p>'
+    open_txt = f' · {n} open point{"s" if n != 1 else ""} marked [verify]' if n else ''
+    return (f'<p class="review draft"><b>Draft</b>: awaiting review by a regional co-author{open_txt}. '
+            f'<a href="https://github.com/PESTILLILAB/braindatagovernance/blob/main/CONTRIBUTING.md#review-records">How review works</a></p>')
+
 def scen_html(s):
     steps=''
     for t in s['tools']:
@@ -140,6 +160,7 @@ def scen_html(s):
     counsel=''.join(f'<li>{E(x)}</li>' for x in s['counsel'])
     return f'''<section class="subpanel" id="examples-{s["id"]}">
 <h3>{E(s["title"])}</h3>
+{review_html(s)}
 <p class="lead">{E(s["setting"])}</p>
 <div class="facts"><b>Data provider</b><span>{E(s["exporter"])}</span><b>Recipient</b><span>{E(s["importer"])}</span><b>Data</b><span>{E(s["datadesc"])}</span><b>Origin regime</b><span>{E(s["origin"])}</span><b>Destination</b><span>{E(s["dest"])}</span><b>Access mode</b><span>{E(s["access"])}</span><b>Determination</b><span><span class="verdict {"neg" if s["verdict_new"].lower().startswith("do not") else "pos"}">{E(s["verdict_new"])}</span></span></div>
 <h4>Path through the tools</h4>
@@ -217,7 +238,7 @@ td.k{{font-family:var(--mono);white-space:nowrap}} td.m{{color:var(--muted)}}
 .lane{{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start}} .lanehead{{font-weight:600;font-size:.9rem;padding-top:6px}}
 .chips{{display:flex;flex-wrap:wrap;gap:6px}} .chip{{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.82rem}} .chip b{{font-family:var(--mono);color:var(--accent);font-weight:500;margin-right:4px}} .chip.res{{background:var(--tier);border-color:var(--accent);font-weight:600}}
 .callout{{border-left:3px solid var(--old);background:var(--panel);padding:10px 14px;margin:14px 0;font-size:.95rem}}
-.agree{{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 20px}} .agree summary{{cursor:pointer;font-weight:600}} .agree h5{{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}} .ad{{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:.88rem}} .ad dt{{color:var(--muted)}} .ad dd{{margin:0}} .ad .ad{{font-size:inherit}} .agree ul{{margin:2px 0;padding-left:1.1em}} @media (max-width:560px){{.ad{{grid-template-columns:1fr}} .ad dd{{margin-bottom:6px}}}}
+.review{{font-size:.85rem;margin:-4px 0 10px;padding:6px 12px;border-radius:6px;border:1px solid var(--line)}} .review.draft{{background:#fff8e6;border-color:#f0d9a0}} .review.ok{{background:#eef7ee;border-color:#b9dcb9}} .agree{{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 20px}} .agree summary{{cursor:pointer;font-weight:600}} .agree h5{{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}} .ad{{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:.88rem}} .ad dt{{color:var(--muted)}} .ad dd{{margin:0}} .ad .ad{{font-size:inherit}} .agree ul{{margin:2px 0;padding-left:1.1em}} @media (max-width:560px){{.ad{{grid-template-columns:1fr}} .ad dd{{margin-bottom:6px}}}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 20px 14px;margin-top:18px}} .two h4{{margin-top:.9rem}}
 .toolcard{{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}} .toolcard .tchead{{display:flex;gap:12px;align-items:baseline;padding:9px 14px;background:var(--tier);border-bottom:1px solid var(--line)}} .toolcard .tchead .stepno{{min-width:0}} .toolcard .tchead .stepq{{font-weight:600}} .toolcard table{{font-size:.88rem}} .toolcard td,.toolcard th{{padding:7px 14px}} .toolcard thead th{{border-top:0}}
 figure{{margin:0 0 18px;padding:0}} .iwf-legend button.sub{{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}} figcaption{{color:var(--muted);font-size:.9rem;margin-top:8px}}
