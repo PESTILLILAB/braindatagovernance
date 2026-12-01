@@ -572,7 +572,8 @@
           answer: Tier 2, confirmed
           note: ''
     - tool: Tool 2 (downloadable copy, as proposed)
-      result: 'Outcome 3 — Redesign: a lawful pathway for export of the database cannot be established.'
+      result: 'Outcome 4 — Do not proceed with the downloadable copy: no lawful pathway can be established at Step 7, and
+        the MDTAA routes that to Outcome 4. A different access model is assessed as a new pass below.'
       steps:
         - step: '1'
           answer: International transfer
@@ -596,7 +597,7 @@
           answer: 'No'
           note: 'LGPD art. 13 §2: a research body may not transfer a public-health study database to any third party;
             the US university is not a Brazilian research body and cannot use the art. 11 II(c) basis. No lawful
-            pathway for the copy → Outcome 3 (an alternative access model can provide the protection).'
+            pathway for the copy → Outcome 4 for this pathway; remote access is assessed as a new pass.'
     - tool: 'Tool 2 (redesigned: remote access, results only)'
       result: Outcome 2 — Proceed after the access environment’s safeguards (output review, access logging) are implemented;
         the CEP approval is in place before this pass, since pending approvals would hold the pathway at Step 13.
@@ -644,8 +645,8 @@
           answer: No, but they can be implemented
           note: ''
     - tool: Tool 3
-      result: Outcome 4 — Specialist review until the output-release conditions are assessed; the model stays inside
-        the environment.
+      result: Outcome 1 — Retain the existing tier; the model stays inside the environment and only reviewed aggregate
+        results leave it. Leakage testing before any release of the model itself.
       steps:
         - step: '1'
           answer: 'Yes'
@@ -657,10 +658,12 @@
           answer: 'No'
           note: Model remains in the environment.
         - step: 9A
-          answer: 'No'
-          note: Release assessment for model and results outstanding.
+          answer: 'Yes'
+          note: The redesign sets what may leave the environment (aggregate results only, each reviewed against the CEP
+            approval and the agreement); the model itself is not released. Without this assessment Tool 3 would be
+            Outcome 4 (specialist review), and Tool 2 Step 10A would then require Outcome 4 for the sharing too.
     - tool: Tool 4
-      result: MDTAA with the cross-border, controlled-access and statutory-conditions modules; ANPD standard clauses
+      result: MDTAA with the cross-border, controlled-access, AI and project-specific modules; ANPD standard clauses
         attached unmodified.
       steps:
         - step: '1'
@@ -676,9 +679,12 @@
           answer: 'Yes'
           note: Controlled access.
         - step: 7A
+          answer: 'No'
+          note: As at Tool 2 Step 7A, no statutory authorisation or permit applies; the CEP approval's conditions are
+            recorded under Step 19.
+        - step: '19'
           answer: 'Yes'
-          note: Conditions of the CEP approval recorded [verify whether an ethics approval counts as a statutory authorisation
-            here; Tool 2 Step 7A answers No].
+          note: Conditions of the CEP approval under SINEP, and the LGPD art. 13 limits.
         - step: '20'
           answer: 'Yes'
           note: Coordination with the ANPD standard clauses; Brazilian law.
