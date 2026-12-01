@@ -536,8 +536,8 @@
     under LGPD art. 13 and a US university wants a downloadable copy to train a classifier. The Brazilian side has
     CEP approval and participant consent, and assumes this is enough; the LGPD prohibition on transferring art.
     13 databases to third parties is the decisive rule.
-  exporter: Brazilian university hospital research body (‘órgão de pesquisa’ under LGPD art. 5 XVIII; CEP/CONEP
-    ethics system).
+  exporter: Brazilian university hospital research body (‘órgão de pesquisa’ under LGPD art. 5 XVIII; research ethics
+    committee (CEP) credentialed by INAEP under SINEP, Law 14.874/2024 and Decree 12.651/2025).
   importer: US public university (IRB; not a HIPAA covered entity for this project; not a Brazilian research body,
     so unable to rely on the LGPD research basis).
   datadesc: Routine clinical EEG reports and raw traces, ICD diagnoses, age and sex, pseudonymised with a hospital-held
@@ -552,7 +552,7 @@
       steps:
         - step: Check
           answer: Completed
-          note: LGPD art. 13 (public-health study database) and art. 11; CEP/CONEP approval.
+          note: LGPD art. 13 (public-health study database) and art. 11; approval by the hospital’s CEP under SINEP.
         - step: '1'
           answer: 'Yes'
           note: ''
@@ -598,7 +598,8 @@
             the US university is not a Brazilian research body and cannot use the art. 11 II(c) basis. No lawful
             pathway for the copy → Outcome 3 (an alternative access model can provide the protection).'
     - tool: 'Tool 2 (redesigned: remote access, results only)'
-      result: Outcome 2 — Proceed after CONEP approval and the access environment are documented.
+      result: Outcome 2 — Proceed after the access environment’s safeguards (output review, access logging) are implemented;
+        the CEP approval is in place before this pass, since pending approvals would hold the pathway at Step 13.
       steps:
         - step: '1'
           answer: Cloud-hosted access
@@ -617,8 +618,10 @@
           note: Remote access from the United States.
         - step: '7'
           answer: 'Yes'
-          note: art. 11 II(c) for the Brazilian research body; consent scope checked; CONEP approval of the international
-            collaboration; IRB on the US side; ANPD standard clauses for any residual transfer of personal data.
+          note: 'art. 11 II(c) for the Brazilian research body; consent scope checked; approval by the hospital’s CEP, credentialed
+            and, for high-risk research, accredited by INAEP (Law 14.874/2024; Decree 12.651/2025): since 7 October 2025 the
+            accredited CEP, not CONEP, reviews projects that send data abroad [verify]; IRB on the US side; ANPD standard
+            clauses for any residual transfer of personal data.'
         - step: 7A
           answer: 'No'
           note: ''
@@ -674,7 +677,8 @@
           note: Controlled access.
         - step: 7A
           answer: 'Yes'
-          note: CONEP conditions recorded.
+          note: Conditions of the CEP approval recorded [verify whether an ethics approval counts as a statutory authorisation
+            here; Tool 2 Step 7A answers No].
         - step: '20'
           answer: 'Yes'
           note: Coordination with the ANPD standard clauses; Brazilian law.
@@ -684,9 +688,14 @@
       the US recipient.
     - 'Res. CD/ANPD 19/2024: standard clauses mandatory and unmodifiable; adaptation period ended 23 Aug 2025.'
     - EU–Brazil mutual adequacy (26 Jan 2026) does not help a US destination.
+    - 'Law 14.874/2024 and Decree 12.651 of 7 October 2025: the national research-ethics system (SINEP), with INAEP as the
+      national authority; ethical review by INAEP-credentialed CEPs (accredited CEPs for high-risk research), so projects
+      that send data abroad no longer go to CONEP [verify]. CNS resolutions continue to apply where they do not contradict
+      the law, until INAEP issues new rules. A court challenge to the law is pending; it remains in effect.'
   counsel:
     - Is the dataset an art. 13 public-health study database, or a clinical research dataset outside art. 13?
-    - Does CONEP require a specific international-collaboration approval for remote access?
+    - Is the hospital’s CEP credentialed by INAEP, and accredited for high-risk research where the protocol requires it,
+      and does its approval cover remote access from the United States?
 - id: s5
   short: Texas hospital → Berlin (HIPAA de-identified)
   region: North America → Europe
@@ -2178,3 +2187,410 @@
     - What is the current application route and timeline for a cross-border licence for research under the Executive
       Regulations, and on what basis is it assumed unavailable here?
     - Can the genetics work be re-designed so that only aggregate or non-personal results cross the border?
+- id: s17
+  short: United States → Germany and Kenya (children, workspace, model)
+  region: North America → Europe and Africa
+  title: Texas paediatric epilepsy EEG and MRI analysed by Charité and the University of Nairobi in a controlled-access workspace,
+    with a model trained on it
+  setting: A paediatric neurology group at a Texas university medical school holds scalp EEG and defaced structural MRI from
+    120 children and adolescents (8–17) with drug-resistant epilepsy, collected with parental permission and child assent
+    that cover sharing abroad and AI analysis. The data stay on a controlled-access brainlife.io workspace hosted in Texas;
+    Charité (Berlin) and the University of Nairobi work in it remotely with downloads disabled. Charité trains a seizure-onset
+    localisation model in the workspace, the EEG is linked to clinical variables from the hospital record, and the cloud provider
+    is a sub-processor. An illustrative case, answered in conversation with ezGov AI.
+  exporter: Texas university medical school, paediatric neurology (IRB; HIPAA authorisation through the consent [verify]);
+    the coordinator holds the key.
+  importer: Charité – Universitätsmedizin Berlin (controller under GDPR for its processing; ethics approval) and the University
+    of Nairobi (Kenya Data Protection Act 2019; ODPC registration; KNH–UoN ethics approval and NACOSTI permit) [verify].
+  datadesc: Scalp EEG signals (no video) and defaced structural MRI, pseudonymised; linked seizure frequency, medication and
+    surgical outcome; the model and its onset maps.
+  data: Paediatric EEG + MRI, pseudonymised; linked clinical variables; trained model
+  origin: United States (HIPAA; Common Rule)
+  dest: Germany (GDPR) and Kenya (DPA 2019), remote access
+  access: Remote controlled access in a workspace
+  tools:
+  - tool: Tool 1
+    result: 'Tier 2, confirmed: the coordinator keeps the key, so the data stay participant-linkable.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: ''
+    - step: 2A
+      answer: 'No'
+      note: Not yet. No model has been trained on these recordings; the seizure-onset model will only be trained at Charité
+        once sharing starts.
+    - step: '3'
+      answer: 'No'
+      note: These are the original recordings and scans, pseudonymised, not features computed from them.
+    - step: '5'
+      answer: 'No'
+      note: No. Names, record numbers and exact dates are removed, dates are shifted, the MRIs are defaced and the EEG headers
+        carry no device serials.
+    - step: '6'
+      answer: 'Yes'
+      note: Yes, our clinical research coordinator keeps the code list in our department.
+    - step: Final
+      answer: Tier 2, confirmed
+      note: ''
+  - tool: Tool 2 (remote controlled access)
+    result: Outcome 1 — Proceed, subject to the approvals already documented (remote access only; downloads disabled).
+    steps:
+    - step: '1'
+      answer: Share with another institution; International transfer; Cloud-hosted access
+      note: We share with two other institutions, Charité and the University of Nairobi, who access the data from Germany
+        and Kenya, in a cloud-hosted workspace on brainlife.io.
+    - step: '3'
+      answer: Named controlled-access recipients
+      note: The two named institutions, plus the cloud provider that runs the workspace.
+    - step: 4A
+      answer: 'Yes'
+      note: Yes. Five named researchers at Charité, three at Nairobi, and the cloud provider and its sub-processors are all
+        listed in our data management plan.
+    - step: '5'
+      answer: Remote or controlled access without downloading
+      note: They can only work remotely inside the workspace; downloads are switched off.
+    - step: '6'
+      answer: 'Yes'
+      note: 'Yes: the data stay in Texas, but they are accessed from Germany and Kenya.'
+    - step: '7'
+      answer: 'Yes'
+      note: 'Yes, all in place: our IRB approval with a reliance agreement, Charité''s ethics approval and its GDPR research
+        basis, the Kenyatta National Hospital–University of Nairobi ethics approval with a NACOSTI research permit, the University
+        of Nairobi''s registration with Kenya''s data protection commissioner, and a data use agreement signed by all three.'
+    - step: 7A
+      answer: 'No'
+      note: No, nothing like an EHDS permit applies.
+    - step: 8A
+      answer: 'Yes'
+      note: Yes. The workspace enforces named accounts, two-factor login, no downloads and full audit logs, and both partners
+        have signed the security terms.
+    - step: 9A
+      answer: 'Yes'
+      note: Yes, we link the EEG to seizure frequency, medications and surgical outcome from our hospital record.
+    - step: 10A
+      answer: 'Yes'
+      note: Yes, Charité will train a seizure-onset localisation model on it.
+    - step: 11A
+      answer: 'No'
+      note: No, only the approved seizure-onset study.
+    - step: 12A
+      answer: 'No'
+      note: No. The partners may not pass the data on; the cloud provider is our sub-processor, appointed by us.
+    - step: '13'
+      answer: 'Yes'
+      note: Yes, every safeguard and approval is in place and documented before access opens.
+  - tool: Tool 3 (the model)
+    result: Outcome 3 — Tier 5 for the model, provisional until leakage testing; the weights stay in the workspace.
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: Yes, a model will be trained on the data.
+    - step: '2'
+      answer: Trained model and its outputs
+      note: 'A trained seizure-onset localisation model: its weights and the onset maps it outputs.'
+    - step: '3'
+      answer: 'No'
+      note: No. The weights stay inside the brainlife workspace; the partners use them there and they are never exported.
+    - step: '4'
+      answer: 'No'
+      note: We don't expect it to identify a child; it outputs onset probabilities per electrode.
+    - step: '5'
+      answer: 'Yes'
+      note: 'Yes in one sense: it infers where a child''s seizures start, which is a clinical characteristic, but only for
+        the approved study.'
+    - step: '6'
+      answer: 'Yes'
+      note: 'Possibly: a model can retain information from its training data.'
+    - step: '7'
+      answer: Not tested or unknown
+      note: Not yet, the model hasn't been trained. We will test it before anything leaves the workspace.
+    - step: '8'
+      answer: 'Yes'
+      note: Yes, the workspace records data versions, code and training runs.
+    - step: '9'
+      answer: 'No'
+      note: No, it is used only inside the workspace for the study.
+    - step: 9A
+      answer: 'Yes'
+      note: Yes, outputs are reviewed against the DUA before any publication.
+    - step: '10'
+      answer: 'Yes'
+      note: Yes, the DUA sets deletion two years after the project and a retention review for the model.
+    - step: '11'
+      answer: 'Yes'
+      note: Yes, with the workspace controls.
+    - step: Final Decision
+      answer: 'Yes'
+      note: ''
+    - step: Final Decision
+      answer: 'No'
+      note: No.
+    - step: Final Decision
+      answer: 'Yes'
+      note: ''
+  - tool: Tool 4
+    result: 'MDTAA between the three institutions with sixteen modules: baseline, cross-border transfer, enhanced neurodata
+      protection, derivative neurodata, AI and model governance, controlled access and infrastructure, no onward transfer,
+      research use only, dataset linkage, permitted inference, enhanced audit, return and deletion, persistent artefact, benefit
+      sharing, project-specific and contractual coordination.'
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: Yes, the three institutions will sign an MDTAA for this.
+    - step: '5'
+      answer: 'Yes'
+      note: 'Yes: EEG features computed in the workspace and the model''s onset maps.'
+    - step: '7'
+      answer: 'Yes'
+      note: Yes, the brainlife.io controlled-access workspace.
+    - step: '9'
+      answer: 'Yes'
+      note: Yes, nothing goes anywhere else without our written approval.
+    - step: '10'
+      answer: 'No'
+      note: No, it is NIH-funded and there is no commercial partner.
+    - step: '11'
+      answer: 'Yes'
+      note: Yes, research use only.
+    - step: '13'
+      answer: 'Yes'
+      note: 'Yes: these are children, and the data must not be used to infer anything beyond seizure onset, or for insurance
+        or employment purposes.'
+    - step: '14'
+      answer: 'Yes'
+      note: 'Yes: children, cross-border access and AI training, so we want enhanced audit.'
+    - step: '15'
+      answer: 'Yes'
+      note: Yes, deletion from the workspace two years after the project ends, certified to us.
+    - step: '16'
+      answer: 'Yes'
+      note: Yes, the model may be kept after the data are deleted.
+    - step: '17'
+      answer: 'No'
+      note: No defined community beyond the individual families.
+    - step: '18'
+      answer: 'Yes'
+      note: 'Yes: Nairobi gets local analytical access, training for two of its researchers, and co-authorship.'
+    - step: '19'
+      answer: 'Yes'
+      note: 'Yes: the NIH data management and sharing policy, the NACOSTI permit conditions, and re-consent when a child turns
+        18.'
+    - step: '20'
+      answer: 'Yes'
+      note: 'Yes: the data use agreement, the NIH grant terms and brainlife''s terms of service.'
+  verdict_new: Proceed; the model is Tier 5 until tested
+  legal:
+  - Remote access from Germany and Kenya is an international transfer for MDTAA purposes even though the data stay in Texas.
+  - Charité’s remote processing falls under GDPR (Art. 3(1)); the University of Nairobi’s under the Kenya Data Protection
+    Act 2019 [verify].
+  - 'Children: parental permission and assent, re-consent at 18, and a prohibition on inference beyond seizure onset.'
+  - A model that may retain training data and is untested for leakage is Tier 5 until tested (Tool 3 Steps 6–7).
+  counsel:
+  - Does the consent serve as a HIPAA authorisation for remote access from abroad, or is a limited data set agreement needed?
+  - Which party is controller for Charité’s model training, and does the MDTAA need joint-controller terms?
+  - Do the NACOSTI permit conditions restrict where Nairobi’s analysts may work?
+- id: s18
+  short: Brazil → United States (remote analysis, new ethics system)
+  region: Latin America → North America
+  title: Brazilian university hospital EEG analysed remotely by a US university to train a seizure-type classifier, under
+    the LGPD and Brazil’s SINEP ethics system
+  setting: A clinical neurophysiology group at a Brazilian federal university hospital holds routine clinical EEG with ICD-10
+    diagnoses, age band and sex for about 3,000 patients, including children; part came from a public-health study database
+    accessed under the LGPD. Because LGPD art. 13 forbids passing such a database to a third party, the US university’s analysts
+    work remotely in the hospital’s secure environment in Brazil, with downloads disabled and every output reviewed. Ethics
+    review is by the hospital’s CEP, accredited by INAEP for high-risk research under the national system created by Law 14.874/2024
+    and Decree 12.651/2025. An illustrative case, answered in conversation with ezGov AI; it complements example 4 under the
+    new ethics system.
+  exporter: Brazilian federal university hospital (research body under LGPD art. 5 XVIII; CEP credentialed and accredited
+    by INAEP).
+  importer: US public university (IRB; not a HIPAA covered entity for this project).
+  datadesc: Raw clinical EEG traces and reports, ICD-10 diagnoses, age band and sex, pseudonymised with a hospital-held key;
+    the classifier and its predictions.
+  data: Clinical EEG + diagnoses, pseudonymised; trained classifier
+  origin: Brazil (LGPD; ANPD Res. 19/2024; SINEP)
+  dest: United States, remote access
+  access: Remote controlled access, outputs reviewed
+  tools:
+  - tool: Tool 1
+    result: 'Tier 2, confirmed: the hospital keeps the key.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: ''
+    - step: 2A
+      answer: 'No'
+      note: No, no model has been trained on it yet; that is what the US team will do.
+    - step: '3'
+      answer: 'No'
+      note: These are the original EEG traces and reports, not features computed from them.
+    - step: '5'
+      answer: 'No'
+      note: 'No: names, medical record numbers, CPF numbers and exact dates are removed, and ages are given in bands.'
+    - step: '6'
+      answer: 'Yes'
+      note: Yes, the hospital keeps the key.
+    - step: Final
+      answer: Tier 2, confirmed
+      note: ''
+  - tool: Tool 2 (remote controlled access)
+    result: Outcome 1 — Proceed, subject to the approvals already documented; no copy leaves Brazil.
+    steps:
+    - step: '1'
+      answer: Share with another institution; International transfer
+      note: We give a named US university remote access from the United States to data that stay in our hospital in Brazil.
+    - step: '3'
+      answer: Named controlled-access recipients
+      note: One named institution, the US university.
+    - step: 4A
+      answer: 'Yes'
+      note: 'Yes: four named analysts at the US university, listed in the agreement; no subcontractors.'
+    - step: '5'
+      answer: Remote or controlled access without downloading
+      note: 'No download: they work remotely inside our secure environment.'
+    - step: '6'
+      answer: 'Yes'
+      note: Yes, the analysts are in the United States and the data are in Brazil.
+    - step: '7'
+      answer: 'Yes'
+      note: 'Yes: approval by our hospital''s CEP, accredited by INAEP for high-risk research under the new SINEP system;
+        the LGPD research basis for us as a research body (art. 11 II c), with the art. 13 limits respected because no copy
+        leaves; the ANPD standard contractual clauses for the personal data that cross the border; and the US university''s
+        IRB approval. Both institutions confirmed their authority to sign.'
+    - step: 7A
+      answer: 'No'
+      note: No, nothing like an EHDS permit applies.
+    - step: 8A
+      answer: 'Yes'
+      note: Yes, the environment enforces named accounts, two-factor login, no downloads, audit logs and output review, and
+        the US team has signed its terms.
+    - step: 9A
+      answer: 'No'
+      note: No, the EEG is not linked to any other dataset.
+    - step: 10A
+      answer: 'Yes'
+      note: Yes, the US team trains a seizure-type classifier.
+    - step: 11A
+      answer: 'No'
+      note: No, only the approved seizure-classification study.
+    - step: 12A
+      answer: 'No'
+      note: No, the US university may not pass anything on.
+    - step: '13'
+      answer: 'Yes'
+      note: Yes, all safeguards and approvals are in place and documented before access opens.
+  - tool: Tool 3 (the model)
+    result: Outcome 3 — Tier 5 for the classifier, provisional until leakage testing; the model stays in the hospital’s environment.
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: Yes, a classifier will be trained on the data.
+    - step: '2'
+      answer: Trained model and its outputs
+      note: A trained seizure-type classifier and its predictions.
+    - step: '3'
+      answer: 'No'
+      note: No, the model stays inside our environment.
+    - step: '4'
+      answer: 'No'
+      note: We don't expect it to identify anyone; it outputs a seizure type.
+    - step: '5'
+      answer: 'Yes'
+      note: 'Yes: it infers a patient''s seizure type, which is a clinical characteristic, but only for the approved study.'
+    - step: '6'
+      answer: 'Yes'
+      note: Possibly; a model can retain information from its training data.
+    - step: '7'
+      answer: Not tested or unknown
+      note: Not yet, there is no model yet; it will be tested before anything is released.
+    - step: '8'
+      answer: 'Yes'
+      note: Yes, the environment records data versions, code and training runs.
+    - step: '9'
+      answer: 'No'
+      note: No, it is used only inside our environment.
+    - step: 9A
+      answer: 'Yes'
+      note: Yes, every output is checked against the CEP approval and the agreement before release.
+    - step: '10'
+      answer: 'Yes'
+      note: 'Yes: deletion of the data at the end of 2030, and a review of the model after five years.'
+    - step: '11'
+      answer: 'Yes'
+      note: Yes, with the environment's controls.
+    - step: Final Decision
+      answer: 'Yes'
+      note: ''
+    - step: Final Decision
+      answer: 'No'
+      note: No.
+    - step: Final Decision
+      answer: 'Yes'
+      note: ''
+  - tool: Tool 4
+    result: 'MDTAA between the two universities with fifteen modules: baseline, cross-border transfer, enhanced neurodata
+      protection, derivative neurodata, AI and model governance, controlled access and infrastructure, no onward transfer,
+      research use only, permitted inference, enhanced audit, return and deletion, persistent artefact, benefit sharing, project-specific
+      and contractual coordination; the ANPD standard clauses attached unmodified.'
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: Yes, the two universities will sign an MDTAA for this.
+    - step: '5'
+      answer: 'Yes'
+      note: 'Yes: the classifier''s predictions and the features computed inside the environment.'
+    - step: '7'
+      answer: 'Yes'
+      note: Yes, our hospital's secure research environment.
+    - step: '9'
+      answer: 'Yes'
+      note: Yes, nothing may go anywhere else without our written approval.
+    - step: '10'
+      answer: 'No'
+      note: No, there is no commercial partner.
+    - step: '11'
+      answer: 'Yes'
+      note: Yes, research use only.
+    - step: '13'
+      answer: 'Yes'
+      note: 'Yes: the data include children, and nothing may be inferred beyond seizure type, nor used for insurance or employment.'
+    - step: '14'
+      answer: 'Yes'
+      note: 'Yes: cross-border access, children''s data and AI training call for enhanced audit.'
+    - step: '15'
+      answer: 'Yes'
+      note: Yes, deletion at the end of 2030, certified to us.
+    - step: '16'
+      answer: 'Yes'
+      note: Yes, the model is kept for five years.
+    - step: '17'
+      answer: 'No'
+      note: No.
+    - step: '18'
+      answer: 'Yes'
+      note: 'Yes: training for two of our engineers and co-authorship.'
+    - step: '19'
+      answer: 'Yes'
+      note: 'Yes: the LGPD art. 13 limits, the conditions of our CEP approval under SINEP, and the ANPD standard clauses,
+        which must be attached unchanged.'
+    - step: '20'
+      answer: 'Yes'
+      note: 'Yes: the ANPD standard clauses, the FAPESP and NIH grant terms, and the US university''s IRB conditions.'
+  verdict_new: Proceed; the classifier is Tier 5 until tested
+  legal:
+  - 'LGPD art. 13 §2: no copy of a public-health study database to a third party, so analysis stays in Brazil; art. 11 II(c)
+    for the hospital as research body.'
+  - Res. CD/ANPD 19/2024 standard clauses, unmodified, for the personal data that cross the border (accounts, logs, approved
+    outputs).
+  - 'Law 14.874/2024 and Decree 12.651/2025: ethical review by an INAEP-credentialed CEP, accredited for high-risk research;
+    CONEP no longer reviews projects sending data abroad [verify].'
+  - A model that may retain training data and is untested for leakage is Tier 5 until tested (Tool 3 Steps 6–7).
+  counsel:
+  - Does the CEP approval expressly cover remote access from the United States and AI training?
+  - Are access logs and approved aggregate outputs personal data that need the ANPD clauses, or anonymous?
+  - Which records came from the art. 13 database, and are they kept apart from the hospital’s own clinical data?

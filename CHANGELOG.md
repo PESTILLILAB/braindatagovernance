@@ -2,6 +2,13 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-11-30 — Brazil's new research-ethics system; two complex examples
+
+- Example 4 (Brazil → United States) follows Brazil's research-ethics system under Law 14.874/2024 and Decree 12.651 of 7 October 2025. The national system (SINEP) has INAEP as its national authority, and ethical review is done by INAEP-credentialed research ethics committees (CEPs), accredited ones for high-risk research. Projects that send data abroad no longer go to CONEP. That last point is from the regional co-author and is marked [verify], because the ClinRegs summary (updated November 2026) says CONEP's responsibilities were redistributed without naming what remains. The redesigned pathway's Outcome 2 now rests on safeguards still to be implemented, not on an approval still pending.
+- New example 17 (United States → Germany and Kenya): paediatric epilepsy EEG and MRI in a controlled-access workspace, with remote access, model training, clinical linkage and a sub-processor. Sixteen modules; the model is Tier 5 until tested.
+- New example 18 (Brazil → United States): remote analysis of hospital EEG under LGPD art. 13 and the SINEP ethics system, with the ANPD standard clauses for what crosses the border. Fifteen modules; the classifier is Tier 5 until tested.
+- Examples 17 and 18 are illustrative cases answered step by step in ezGov AI, with every Tool 4 step listed. Their legal points are marked [verify] for the regional co-authors (United States, Germany, Kenya, Brazil).
+
 ## 2026-11-30 — Examples 2 and 5 answer every agreement question
 
 - Example 2 (Nigeria → Germany, federated training): the NDPA transfer basis and NHREC clearance are now documented before training starts (Tool 2 Step 7 “Yes”, previously “Pending”). Under the current MDTAA text (17 November) pending approvals do not qualify for Outcome 2, so the card's Outcome 2 now rests on the outstanding cloud safeguards only. The legal route stays marked [verify] (Nigeria).
