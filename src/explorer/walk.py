@@ -15,6 +15,9 @@ TOOL_INTRO = {
 CSS = '''
 .walkbtn{margin:4px 0 14px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 .92rem var(--font);cursor:pointer}
 .walkbtn:hover{background:var(--accent2)}
+.walkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px}
+.walkrow .walkbtn{margin:0}
+.ezgovlink{font-weight:600;font-size:.92rem}
 .walking tr.wk-hidden td.anscol>*,.walking tr.wk-hidden td.m{visibility:hidden}
 .walking .wk-hidden-res .stepq,.walking .wk-hidden-det{visibility:hidden}
 .walking tr.wk-now{outline:2px solid var(--accent);outline-offset:-2px}
@@ -33,7 +36,7 @@ CSS = '''
 .wk-card .wk-act button.go{background:var(--accent);border-color:var(--accent);color:#fff}
 .wk-card .wk-act button:disabled{opacity:.4;cursor:default}
 @media (prefers-reduced-motion:reduce){.wk-ring,.wk-card{transition:none}}
-@media print{.walkbtn{display:none}}
+@media print{.walkbtn,.ezgovlink{display:none}}
 '''
 
 JS = r'''

@@ -11,6 +11,7 @@ community_url: https://bridge.incf.org/
 community_label: bridge.incf.org
 toolkit_version: '1.1'
 toolkit_date: October 2026
+ezgov_url: https://brainlife.io/ezgov/   # ezGov AI; a worked example's `ezgov` field links to its walkthrough there
 legal_content_date: 31 December 2025
 copyright_year: 2026   # shown in the footer; leave as the launch year or update yearly
 base_url: /   # '/' when served at the domain root (braindatagovernance.org); '/repo-name/' when previewing at user.github.io/repo-name/

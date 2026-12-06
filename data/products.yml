@@ -7,7 +7,7 @@
   title: Neurodata Governance Toolkit
   text: Four decision tools that classify a neurodata object by what it can reveal, test a transfer or access pathway against
     the law of origin and destination, reassess derivatives and models before release, and select the contract modules the
-    result requires. With an interactive workflow, printable PDFs and sixteen worked examples. Adoption — demonstrations with member institutions begin in Phase 1.
+    result requires. With an interactive workflow, printable PDFs and nineteen worked examples, five of which can be walked through in ezGov AI. Adoption — demonstrations with member institutions begin in Phase 1.
   links:
   - label: Open the Toolkit
     href: /toolkit/
@@ -21,20 +21,24 @@
     builds: 93-jurisdiction legal analysis
   status_label: Available · v1.0 · October 2026
 - id: ezgov
-  status: next
-  title: ezGov
-  text: An AI-assisted guide for establishing the governance of a collaboration. ezGov interviews the researchers in plain
-    language, runs the toolkit’s questions in the right order, looks up the origin and destination regimes and the compatibility
-    class, flags prerequisites such as authorisations, localisation and sanctions screening, and drafts the Governance Assessment
-    Record and the MDTAA modules for review by the institutions’ legal, ethics and repository offices. It does not give legal
-    advice, and it marks every item that needs human verification.
+  status: available
+  title: ezGov AI
+  text: An AI-assisted guide through the toolkit for researchers who are not lawyers. Describe the project in your own words;
+    ezGov AI proposes answers to the four decision tools one question at a time, and you confirm each one. The tiers and
+    modules are decided by code transcribed from the tools, not by the AI. You leave with a Risk Tier, a Record of Module
+    Selection and a draft MDTAA with its Schedules filled in, for review by your institution's legal, ethics and repository
+    offices. Guided walkthroughs of six worked examples need no account; the AI needs a brainlife.io account. It does not
+    give legal advice.
   links:
-  - label: Follow on GitHub
-    href: https://github.com/pestillilab/braindatagovernance
+  - label: Open ezGov AI
+    href: https://brainlife.io/ezgov/
+    primary: true
+  - label: Try a guided walkthrough
+    href: https://brainlife.io/ezgov/app#walk=toolkit_s5
   roadmap:
-    what: AI-assisted guide that applies the toolkit to a collaboration and drafts the records
-    builds: Toolkit; compatibility matrix; regime table
-  status_label: In development
+    what: AI-assisted guide that applies the toolkit to a collaboration and drafts the agreement
+    builds: Toolkit; MDTAA
+  status_label: Trial · December 2026
 - id: profiles
   status: planned
   status_label: Planned

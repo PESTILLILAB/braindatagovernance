@@ -1,6 +1,12 @@
 # News, events and publications. Newest first (they are sorted by date anyway).
 # kind: news | event | publication     date: "2026-12", "2026-12-05" or "2026"
 # link is optional. text may contain simple HTML such as <i>…</i> or <a href="…">…</a>.
+- kind: news
+  date: "2026-12"
+  title: ezGov AI opens for trial
+  text: An AI-assisted guide through the toolkit, at brainlife.io. Describe your project, confirm each answer, and leave with a
+    Risk Tier and a draft MDTAA for institutional review. Five of the toolkit's worked examples can be walked through in it.
+  link: https://brainlife.io/ezgov/
 - kind: event
   date: "2026-12"
   title: BRIDGE Global Summit, Rio de Janeiro
