@@ -46,3 +46,4 @@ examples:
   s17: {types: [raw-eeg-meg, defaced-structural]}
   s18: {types: [raw-eeg-meg]}
   s19: {types: [defaced-structural], note: "The consensus does not cover people with visible brain abnormalities, which a teaching atlas of clinical cases will include."}
+  s20: {types: [raw-eeg-meg], note: "Trained models are not rated by the consensus."}

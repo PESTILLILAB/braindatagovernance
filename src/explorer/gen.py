@@ -226,7 +226,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neurodata Governance Toolkit Explorer</title>
-<meta name="description" content="Interactive explorer for the decision-support toolkit for cross-border neurodata sharing: tools, workflow and ten worked examples.">
+<meta name="description" content="Interactive explorer for the decision-support toolkit for cross-border neurodata sharing: tools, workflow and {len(SCENARIOS)} worked examples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
