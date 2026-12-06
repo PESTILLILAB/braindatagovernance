@@ -176,6 +176,11 @@ def review_html(s):
     return (f'<p class="review draft"><b>Draft</b>: awaiting review by a regional co-author{open_txt}. '
             f'<a href="https://github.com/PESTILLILAB/braindatagovernance/blob/main/CONTRIBUTING.md#review-records">How review works</a></p>')
 
+def ezgov_html(s):
+    """A link to the example's walkthrough in ezGov AI (the `ezgov` field), where the app fills in the answers; '' if none."""
+    if not s.get('ezgov'): return ''
+    return f'<a class="ezgovlink" href="{E(SITE["ezgov_url"])}app#walk={E(s["ezgov"])}">Try it in ezGov AI →</a>'
+
 TOOLKEY = {'Tool 1': 'T6', 'Tool 2': 'T7', 'Tool 3': 'T8', 'Tool 4': 'T9'}
 def step_question(tool, step):
     """The question a worked example's step answers, from the tool tables (the walkthrough shows it); '' if none."""
@@ -202,7 +207,7 @@ def scen_html(s):
     return f'''<section class="subpanel" id="examples-{s["id"]}">
 <h3>{E(s["title"])}</h3>
 {review_html(s)}
-<button class="walkbtn" type="button">Walk through this example</button>
+<div class="walkrow"><button class="walkbtn" type="button">Walk through this example</button>{ezgov_html(s)}</div>
 <p class="lead">{E(s["setting"])}</p>
 <div class="facts"><b>Data provider</b><span>{E(s["exporter"])}</span><b>Recipient</b><span>{E(s["importer"])}</span><b>Data</b><span>{E(s["datadesc"])}</span><b>Origin regime</b><span>{E(s["origin"])}</span><b>Destination</b><span>{E(s["dest"])}</span><b>Access mode</b><span>{E(s["access"])}</span><b>Determination</b><span><span class="verdict {"neg" if s["verdict_new"].lower().startswith("do not") else "pos"}">{E(s["verdict_new"])}</span></span></div>
 {evidence_html(s)}
@@ -349,7 +354,7 @@ a{{color:var(--accent)}}
 </section>
 
 <section class="panel" id="panel-examples">
-<h2>Sixteen worked examples</h2>
+<h2>{len(SCENARIOS)} worked examples</h2>
 <p class="lead">Realistic arrangements drawn from current practice in the sampled regions; a red dot marks the cases that end in “do not proceed”. Click one to open it below the list.</p>
 <div class="excards" data-group="examples">{ex_tabs}</div>
 {ex_panels}

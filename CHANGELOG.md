@@ -2,6 +2,12 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-12-06 — ezGov AI is open for trial
+
+- ezGov AI is live at [brainlife.io/ezgov](https://brainlife.io/ezgov/). The home page links to it, it has a news item, and its product entry now says what the trial does (status *Trial · December 2026*).
+- Examples 1, 2, 5, 17 and 18 have a **Try it in ezGov AI** link next to *Walk through this example*. It opens the same case as a guided walkthrough in the app (`ezgov` field in `data/examples.yml`; the address is `ezgov_url` in `data/site.yml`).
+- The example count now says nineteen (the heading counts the examples). No legal content changes.
+
 ## 2026-11-30 — Evidence on identifiability
 
 - The identifiability steps (Tool 1 Steps 5 and 8, Tool 3 Step 4) and every worked example now link to the [Brain Imaging Privacy](https://brainimagingprivacy.github.io/consensus.html) expert consensus (Pernet et al., arXiv:2611.32330). Each example matches its data to the nearest consensus entries, shows the consensus's classification (Identifiable, Distinctive or Low likelihood) and says where the consensus does not reach: intracranial and consumer EEG, models, genomic linkage, and people with visible brain abnormalities. Its 1–5 ratings are not MDTAA tiers, and every link says so. No legal content changes; the matches are in `data/evidence.yml`.
