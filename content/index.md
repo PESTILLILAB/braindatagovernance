@@ -45,7 +45,7 @@ impact:
     - {value: "477", label: laws and regulations read and coded}
     - {value: "10", label: legal scholars on four continents}
     - {value: "3", label: "community workshops: Rio de Janeiro, Marrakesh, Johannesburg"}
-    - {value: "1", label: "toolkit released, with a modular agreement and 19 worked examples"}
+    - {value: "1", label: "toolkit released, with a modular agreement and 20 worked examples"}
     - {value: "3", label: "publications; the toolkit is under peer review"}
   note: The toolkit is new and under peer review. Adoption figures will appear here as they exist.
 

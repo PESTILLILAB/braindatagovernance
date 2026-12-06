@@ -2856,3 +2856,171 @@
   - Who is the releasing organisation, and does the hosting contract meet the curating hospital's obligations?
   - Are the atlas terms (no re-identification, no redistribution, no AI training) enforceable against registered users in
     practice?
+- id: s20
+  ezgov: ng_de   # its walkthrough in ezGov AI (site.yml ezgov_url)
+  short: Nigeria → Germany (coded EEG and a model, one pathway)
+  region: Africa → Europe
+  title: Coded Nigerian EEG and a model trained on it, shared with a German group on one pathway — specialist review first
+  setting: A Nigerian institution sends a coded copy of clinical EEG to a German research group, and a model trained on the
+    EEG goes the same way. The institution keeps the key that links the codes to patients. Nobody has yet tested whether the
+    model could reveal anything about the people in its training data. Two items share one pathway, so the untested model
+    holds up both. Built from the toolkit authors' own test run of the tools (20 October 2026) and answered step by step in
+    ezGov AI.
+  exporter: Nigerian institution holding coded clinical EEG (data controller under the NDPA 2023 [verify]); it keeps the key.
+  importer: German research group (GDPR; ethics approval) [verify].
+  datadesc: Coded EEG recordings with no direct identifiers (the exporter keeps the key), and a model trained on them.
+  data: Coded EEG; trained model
+  origin: Nigeria (NDPA 2023)
+  dest: Germany (GDPR)
+  access: Downloadable copy
+  tools:
+  - tool: Tool 1 (the coded EEG)
+    result: 'Tier 2, confirmed: the exporter keeps the key, so the EEG stays participant-linkable.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: ''
+    - step: 2A
+      answer: 'No'
+      note: The EEG itself is not built into a model; the model trained on it is assessed as its own item.
+    - step: '3'
+      answer: 'No'
+      note: These are the original recordings, coded.
+    - step: '5'
+      answer: 'No'
+      note: No direct identifiers in the recordings.
+    - step: '6'
+      answer: 'Yes'
+      note: The exporter keeps the key that links the codes to patients.
+    - step: Final
+      answer: Tier 2, confirmed
+      note: ''
+  - tool: Tool 1 (the trained model)
+    result: 'Tier 5, provisional: it is not known whether the model still holds information from the EEG.'
+    steps:
+    - step: Check
+      answer: Completed
+      note: ''
+    - step: '1'
+      answer: 'Yes'
+      note: It was made from brain recordings.
+    - step: 2A
+      answer: 'Yes'
+      note: The EEG has been built into a trained model.
+    - step: 2B
+      answer: Unknown
+      note: Nobody has tested whether the model still holds information from the EEG. Unknown is treated protectively, so the
+        tier stays provisional.
+    - step: '3'
+      answer: 'Yes'
+      note: The model was computed from the recordings.
+    - step: '4'
+      answer: 'Yes'
+      note: It predicts characteristics of the people it was trained on.
+    - step: '5'
+      answer: 'No'
+      note: The model holds no direct identifiers.
+    - step: '6'
+      answer: 'No'
+      note: No key links the model to individual participants.
+    - step: Final
+      answer: Tier 5, provisional
+      note: ''
+  - tool: Tool 2 (one pathway for both items)
+    result: Outcome 4 — Do not proceed as planned, because Tool 3 requires an unresolved specialist review (Step 10A).
+    steps:
+    - step: '1'
+      answer: Share with another institution; International transfer
+      note: A copy goes from Nigeria to a German group.
+    - step: '2'
+      answer: Tier 5, provisional
+      note: The EEG and the model share the pathway and are not kept apart, so the pathway is assessed at the higher of their
+        tiers (Annexure 2 §4.4A).
+    - step: '3'
+      answer: Named controlled-access recipients
+      note: One named German institution.
+    - step: 4A
+      answer: 'Yes'
+      note: Every recipient is known by name.
+    - step: '5'
+      answer: Downloadable copy
+      note: The recipient keeps its own copy.
+    - step: '6'
+      answer: 'Yes'
+      note: The data leave Nigeria for Germany.
+    - step: '7'
+      answer: 'Yes'
+      note: The approvals and the transfer mechanism are documented.
+    - step: 7A
+      answer: 'No'
+      note: No statutory access permit applies.
+    - step: 8A
+      answer: 'Yes'
+      note: The recipient can keep up the safeguards, asked again at the pathway's Tier 5.
+    - step: 9A
+      answer: 'No'
+      note: No linkage with other datasets.
+    - step: 10A
+      answer: 'Yes'
+      note: A model is trained on the EEG, so Tool 3 is completed first; it calls for specialist review, which sends the arrangement
+        to Outcome 4.
+  - tool: Tool 3 (the model; the coded EEG gets the same answers)
+    result: Outcome 4 — Specialist review required; provisional Tier 5 safeguards remain applicable, for both items.
+    steps:
+    - step: '1'
+      answer: 'Yes'
+      note: The EEG is used to train the model, and the model may keep information from it. For the EEG these questions are
+        about the model made from it, so both items get the same answers.
+    - step: '2'
+      answer: Identified
+      note: A model trained on the EEG, with its architecture, weights and version specified.
+    - step: '3'
+      answer: 'Yes'
+      note: The model can be shared and used without the EEG.
+    - step: '4'
+      answer: Unknown
+      note: Not yet known whether it could identify or trace a person.
+    - step: '5'
+      answer: 'Yes'
+      note: It can predict characteristics of the people it was trained on.
+    - step: '6'
+      answer: Unknown
+      note: Not yet known whether information from the EEG persists in the model.
+    - step: '7'
+      answer: Not tested or unknown
+      note: No leakage testing yet.
+    - step: '8'
+      answer: 'Yes'
+      note: Where the model came from and how it was made are documented.
+    - step: '9'
+      answer: 'Yes'
+      note: The planned deployment changes what it could reveal.
+    - step: 9A
+      answer: Uncertain
+      note: The authorisation and release conditions for its outputs are partly unresolved.
+    - step: '10'
+      answer: Partly
+      note: Some lifecycle procedures (retention, withdrawal, deletion) are documented, others are not.
+    - step: '11'
+      answer: Unsure
+      note: Unsure, pending technical and governance review.
+    - step: Final Decision
+      answer: Outcome 4
+      note: Specialist review required.
+  verdict_new: Do not proceed as planned; specialist review of the model first
+  legal:
+  - Coded EEG whose key stays with the exporter remains participant-linkable (Tier 2) and is personal data under the NDPA 2023
+    and the GDPR [verify].
+  - Items that share a pathway and are not kept apart are assessed together at the highest tier (Annexure 2 §4.4A), so the
+    untested model sets the pathway at provisional Tier 5.
+  - An untested model whose memorisation is unknown stays provisionally Tier 5 until specialist review (Annexure 3 §2.5,
+    §3.4); Tool 2 Step 10A then sends the arrangement to Outcome 4.
+  - A transfer of personal data out of Nigeria needs a lawful basis under the NDPA 2023 transfer provisions [verify].
+  counsel:
+  - Can the EEG and the model be kept apart (separate transfers and access), so the EEG can move at Tier 2 while the model
+    is reviewed?
+  - What leakage or membership-inference testing would satisfy the specialist review?
+  - Which NDPA transfer mechanism covers the coded copy sent to Germany?

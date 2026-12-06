@@ -2,6 +2,11 @@
 
 Dated entries, newest first. Legal content changes name the jurisdiction and the date the content reflects.
 
+## 2026-12-06 — Example 20: coded EEG and a model on one pathway
+
+- New example 20, the same case as ezGov AI's walkthrough *Coded EEG and a trained model on one pathway*, with the same answers step by step. A coded copy of Nigerian EEG and a model trained on it go to a German group on one pathway. The EEG is Tier 2 and the untested model provisionally Tier 5. They aren't kept apart, so the pathway is assessed at Tier 5 (Annexure 2 §4.4A), and Tool 3's specialist review sends Tool 2 to Outcome 4. Tool 3 is answered for the model, and the EEG gets the same answers because its derivative is that model (maintainer decision, 2026-12-06). Built from the toolkit authors' own test run of the tools (20 October 2026). Legal points marked [verify].
+- It links to its ezGov AI walkthrough, so six examples now do. Counts updated to twenty.
+
 ## 2026-12-06 — ezGov AI is open for trial
 
 - ezGov AI is live at [brainlife.io/ezgov](https://brainlife.io/ezgov/). The home page links to it, it has a news item, and its product entry now says what the trial does (status *Trial · December 2026*).
