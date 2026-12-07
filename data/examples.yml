@@ -2967,13 +2967,14 @@
       answer: 'Yes'
       note: A model is trained on the EEG, so Tool 3 is completed first; it calls for specialist review, which sends the arrangement
         to Outcome 4.
-  - tool: Tool 3 (the model; the coded EEG gets the same answers)
-    result: Outcome 4 — Specialist review required; provisional Tier 5 safeguards remain applicable, for both items.
+  - tool: Tool 3 (the trained model)
+    result: Outcome 4 — Specialist review required; provisional Tier 5 safeguards remain applicable to the model. The coded
+      EEG has no Tool 3 of its own; this record is linked to it, and the EEG stays Tier 2.
     steps:
     - step: '1'
       answer: 'Yes'
-      note: The EEG is used to train the model, and the model may keep information from it. For the EEG these questions are
-        about the model made from it, so both items get the same answers.
+      note: The model is trained on the EEG and may keep information from it. Tool 3 assesses the model, the transformed
+        output, not the EEG it came from.
     - step: '2'
       answer: Identified
       note: A model trained on the EEG, with its architecture, weights and version specified.
@@ -3018,6 +3019,11 @@
     untested model sets the pathway at provisional Tier 5.
   - An untested model whose memorisation is unknown stays provisionally Tier 5 until specialist review (Annexure 3 §2.5,
     §3.4); Tool 2 Step 10A then sends the arrangement to Outcome 4.
+  - Tool 3 is completed for the model, not for the EEG it was trained on. The model's record is linked to the EEG record,
+    and the EEG stays Tier 2 (Annexure 3 §2.2, §2.6; confirmed by the MDTAA author, December 2026).
+  - A retrained model gets its own Tool 3 record, even when it is trained on the same EEG dataset version, because
+    retraining can change what the model keeps or reveals (Annexure 3 §4.3). If retraining adds or revises EEG data, the
+    new record is linked to each dataset version used.
   - A transfer of personal data out of Nigeria needs a lawful basis under the NDPA 2023 transfer provisions [verify].
   counsel:
   - Can the EEG and the model be kept apart (separate transfers and access), so the EEG can move at Tier 2 while the model
